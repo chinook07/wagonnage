@@ -1,0 +1,274 @@
+[
+  {
+    "station": "Acadie",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Acadie"
+  },
+  {
+    "station": "Angrignon",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Angrignon"
+  },
+  {
+    "station": "Assomption",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Assomption"
+  },
+  {
+    "station": "Atwater",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Atwater"
+  },
+  {
+    "station": "Beaubien",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Beaubien"
+  },
+  {
+    "station": "Beaudry",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Beaudry"
+  },
+  {
+    "station": "Berri-UQAM",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Berri-uqam"
+  },
+  {
+    "station": "Bonaventure",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Bonaventure"
+  },
+  {
+    "station": "Cadillac",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cadillac"
+  },
+  {
+    "station": "Cartier",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cartier"
+  },
+  {
+    "station": "Champ-de-Mars",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Champ-de-mars"
+  },
+  {
+    "station": "Charlevoix",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Charlevoix"
+  },
+  {
+    "station": "Côte-des-Neiges",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cote-des-neiges"
+  },
+  {
+    "station": "Côte-Sainte-Catherine",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cote-sainte-catherine"
+  },
+  {
+    "station": "Côte-Vertu",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cote-vertu"
+  },
+  {
+    "station": "Crémazie",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Cremazie"
+  },
+  {
+    "station": "De Castelnau",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-De-castelnau"
+  },
+  {
+    "station": "De la Concorde",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-De-la-concorde"
+  },
+  {
+    "station": "De la Savane",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-De-la-savane"
+  },
+  {
+    "station": "De l'Église",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-De-l-eglise"
+  },
+  {
+    "station": "D'Iberville",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-D-iberville"
+  },
+  {
+    "station": "Du Collège",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Du-college"
+  },
+  {
+    "station": "Édouard-Montpetit",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Edouard-montpetit"
+  },
+  {
+    "station": "Fabre",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Fabre"
+  },
+  {
+    "station": "Frontenac",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Frontenac"
+  },
+  {
+    "station": "Georges-Vanier",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Georges-vanier"
+  },
+  {
+    "station": "Guy-Concordia",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Guy-concordia"
+  },
+  {
+    "station": "Henri-Bourassa",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Henri-bourassa"
+  },
+  {
+    "station": "Honoré-Beaugrand",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Honore-beaugrand"
+  },
+  {
+    "station": "Jarry",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Jarry"
+  },
+  {
+    "station": "Jean-Drapeau",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Jean-drapeau"
+  },
+  {
+    "station": "Jean-Talon",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Jean-talon"
+  },
+  {
+    "station": "Jolicoeur",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Jolicoeur"
+  },
+  {
+    "station": "Joliette",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Joliette"
+  },
+  {
+    "station": "Langelier",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Langelier"
+  },
+  {
+    "station": "LaSalle",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Lasalle"
+  },
+  {
+    "station": "Laurier",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Laurier"
+  },
+  {
+    "station": "Lionel-Groulx",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Lionel-groulx"
+  },
+  {
+    "station": "Longueuil–Université-de-Sherbrooke",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Longueuil-universite-de-sherbrooke"
+  },
+  {
+    "station": "Lucien-L'Allier",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Lucien-l-allier"
+  },
+  {
+    "station": "McGill",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Mcgill"
+  },
+  {
+    "station": "Monk",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Monk"
+  },
+  {
+    "station": "Montmorency",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Montmorency"
+  },
+  {
+    "station": "Mont-Royal",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Mont-royal"
+  },
+  {
+    "station": "Namur",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Namur"
+  },
+  {
+    "station": "Outremont",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Outremont"
+  },
+  {
+    "station": "Papineau",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Papineau"
+  },
+  {
+    "station": "Parc",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Parc"
+  },
+  {
+    "station": "Peel",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Peel"
+  },
+  {
+    "station": "Pie-IX",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Pie-ix"
+  },
+  {
+    "station": "Place-d'Armes",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Place-d-armes"
+  },
+  {
+    "station": "Place-des-Arts",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Place-des-arts"
+  },
+  {
+    "station": "Place-Saint-Henri",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Place-Saint-Henri"
+  },
+  {
+    "station": "Plamondon",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Plamondon"
+  },
+  {
+    "station": "Préfontaine",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Prefontaine"
+  },
+  {
+    "station": "Radisson",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Radisson"
+  },
+  {
+    "station": "Rosemont",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Rosemont"
+  },
+  {
+    "station": "Saint-Laurent",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Saint-laurent"
+  },
+  {
+    "station": "Saint-Michel",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Saint-michel"
+  },
+  {
+    "station": "Sauvé",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Sauve"
+  },
+  {
+    "station": "Sherbrooke",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Sherbrooke"
+  },
+  {
+    "station": "Snowdon",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Snowdon"
+  },
+  {
+    "station": "Square-Victoria–OACI",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Square-victoria-oaci"
+  },
+  {
+    "station": "Université-de-Montréal",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Universite-de-montreal"
+  },
+  {
+    "station": "Vendôme",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Vendome"
+  },
+  {
+    "station": "Verdun",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Verdun"
+  },
+  {
+    "station": "Viau",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Viau"
+  },
+  {
+    "station": "Villa-Maria",
+    "url": "https://www.stm.info/horaires-et-trajets/metro-Villa-maria"
+  }
+]

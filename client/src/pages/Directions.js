@@ -81,6 +81,8 @@ const Container = styled.section`
   gap: 10px;
   justify-content: center;
   p {
+    align-items: center;
+    display: flex;
     order: 1;
     margin: 15px 0;
   }
@@ -105,6 +107,9 @@ const BoutonDir = styled.button`
   }
   &:hover {
     opacity: 0.8;
+  }
+  @media screen and (max-width: 400px) {
+    padding: 10px 5px;
   }
 `;
 

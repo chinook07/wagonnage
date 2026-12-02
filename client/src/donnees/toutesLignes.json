@@ -20,7 +20,7 @@
         ]
       },
       {
-        "De L'Église": [
+        "De l'Église": [
           [
             {
               "sortie": "De l'Église",
@@ -306,8 +306,8 @@
     "rame": "azur",
     "voitures": 9,
     "mauvaisSens": [
-      ["De L'Église", "Charlevoix", "Lionel-Groulx"],
-      ["De L'Église"]
+      ["De l'Église", "Charlevoix", "Lionel-Groulx"],
+      ["De l'Église"]
     ],
     "ascenseur": [
       {
@@ -407,7 +407,7 @@
         ]
       },
       {
-        "De La Savane": [9, 1]
+        "De la Savane": [9, 1]
       },
       {
         "Namur": [9, 1]
@@ -734,7 +734,7 @@
         ]
       },
       {
-        "De La Concorde": [7, 3]
+        "De la Concorde": [7, 3]
       },
       {
         "Montmorency": [6, null]
@@ -793,7 +793,7 @@
         "Cartier": [2, 8]
       },
       {
-        "De La Concorde": [7, 3]
+        "De la Concorde": [7, 3]
       },
       {
         "Montmorency": [6, null]
@@ -806,7 +806,7 @@
     "remA3": ["Bonaventure"],
     "remA4": ["Bonaventure"],
     "train11": ["Vendôme", "Lucien-L'Allier"],
-    "train12": ["Vendôme", "Lucien-L'Allier", "De La Concorde"],
+    "train12": ["Vendôme", "Lucien-L'Allier", "De la Concorde"],
     "train13": ["Bonaventure"],
     "train14": ["Vendôme", "Lucien-L'Allier"],
     "train15": ["Sauvé"],
@@ -819,7 +819,7 @@
     ],
     "autocar": ["Bonaventure", "Berri-UQAM", "Cartier"],
     "navetteFluviale": ["Champ-de-Mars"],
-    "stationnement": ["Namur", "Cartier", "De La Concorde", "Montmorency"],
+    "stationnement": ["Namur", "Cartier", "De la Concorde", "Montmorency"],
     "viaAmtrak": ["Bonaventure"]
   },
   {
@@ -882,7 +882,7 @@
         "Côte-des-Neiges": [2, 5]
       },
       {
-        "Université de Montréal": [3, 4]
+        "Université-de-Montréal": [3, 4]
       },
       {
         "Édouard-Montpetit": [
@@ -975,7 +975,7 @@
         ]
       },
       {
-        "St-Michel": [[2, 3], null]
+        "Saint-Michel": [[2, 3], null]
       }
     ],
     "couleur": "bleue",

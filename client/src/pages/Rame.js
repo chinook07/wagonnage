@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { ExternalLink } from "react-external-link";
 import { useEffect, useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -7,8 +8,12 @@ import {
   faElevator,
   faCircle,
   faCircleArrowRight,
+  faUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import { Contexte } from "../Contexte";
+import pagesMetro from "../donnees/pagesMetro.json";
+import plansQuartier from "../donnees/plansQuartier.json";
+import pagesRem from "../donnees/pagesRem.json";
 
 const Rame = () => {
   const {
@@ -87,6 +92,22 @@ const Rame = () => {
     { ligne: "4", couleur: "u4" },
     { ligne: "5", couleur: "u5" },
   ];
+
+  console.log(sortiesC5, "sortie C5");
+  const urlPageMetro = pagesMetro.find(
+    (station) => station.station === sortiesC5
+  );
+  console.log(urlPageMetro);
+  const urlPlanQuartier = plansQuartier.find(
+    (station) => station.station === sortiesC5
+  );
+  console.log(urlPlanQuartier);
+
+  const urlPageRem = pagesRem.find(
+    (station) => station.station === sortiesC5
+  );
+
+  console.log(urlPageRem);
 
   return (
     <Container>
@@ -177,7 +198,13 @@ const Rame = () => {
                           $couleur={bonneCouleur.couleur}
                         />
                       )}
-                      {terminus && <span>{terminus.startsWith("et") ? " " : " ("}{terminus}{terminus.startsWith("et") ? "" : ")"}</span>}
+                      {terminus && (
+                        <span>
+                          {terminus.startsWith("et") ? " " : " ("}
+                          {terminus}
+                          {terminus.startsWith("et") ? "" : ")"}
+                        </span>
+                      )}
                     </React.Fragment>
                   );
                 })}
@@ -220,6 +247,22 @@ const Rame = () => {
             : "Ouverture des portes de l'autre côté."}
         </PItalique>
       )}
+      <Liens>
+        <li>
+          <ExternalLink href={lignesC1.rame === "rem" ? urlPageRem.url : urlPlanQuartier.url}>
+            <span>Fiche informative</span>
+            <FontAwesomeIcon icon={faUpRightFromSquare} />
+          </ExternalLink>
+        </li>
+        {lignesC1.rame !== "rem" && (
+          <li>
+            <ExternalLink href={urlPlanQuartier.url}>
+              <span>Plan du quartier</span>
+              <FontAwesomeIcon icon={faUpRightFromSquare} />
+            </ExternalLink>
+          </li>
+        )}
+      </Liens>
     </Container>
   );
 };
@@ -265,6 +308,13 @@ const PItalique = styled.p`
 const Instructions = styled.section`
   font-size: large;
   font-weight: bold;
-`
+`;
+
+const Liens = styled.ul`
+  line-height: 1.5;
+  a {
+    color: var(--c2);
+  }
+`;
 
 export default Rame;
