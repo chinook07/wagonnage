@@ -1180,26 +1180,20 @@
     "metro1": ["McGill"],
     "metro2": ["Gare Centrale"],
     "metro5": ["Édouard-Montpetit"],
-    "remA4": [
-      "Bois-Franc",
-      "Du Ruisseau",
-      "Montpellier",
-      "Côte-de-Liesse",
-      "Ville-de-Mont-Royal",
-      "Canora",
-      "Édouard-Montpetit",
-      "McGill",
-      "Gare Centrale",
-      "Ile-des-Soeurs",
-      "Panama",
-      "Du Quartier",
-      "Brossard"
-    ],
+    "remA4": ["Bois-Franc"],
     "train13": ["Gare Centrale"],
     "train15": ["Côte-de-Liesse"],
     "autobusExo": ["Anse-à-l'Orme", "Gare Centrale", "Panama", "Brossard"],
     "autocar": ["Gare Centrale", "Brossard"],
-    "stationnement": ["Anse-à-l'Orme", "Fairview–Pointe-Claire", "Des Sources", "Bois-Franc", "Du Ruisseau", "Panama", "Brossard"],
+    "stationnement": [
+      "Anse-à-l'Orme",
+      "Fairview–Pointe-Claire",
+      "Des Sources",
+      "Bois-Franc",
+      "Du Ruisseau",
+      "Panama",
+      "Brossard"
+    ],
     "viaAmtrak": ["Gare Centrale"]
   },
   {
@@ -1384,26 +1378,23 @@
     "metro1": ["McGill"],
     "metro2": ["Gare Centrale"],
     "metro5": ["Édouard-Montpetit"],
-    "remA3": [
-      "Bois-Franc",
-      "Du Ruisseau",
-      "Montpellier",
-      "Côte-de-Liesse",
-      "Ville-de-Mont-Royal",
-      "Canora",
-      "Édouard-Montpetit",
-      "McGill",
-      "Gare Centrale",
-      "Ile-des-Soeurs",
-      "Panama",
-      "Du Quartier",
-      "Brossard"
-    ],
+    "remA3": ["Bois-Franc"],
     "train13": ["Gare Centrale"],
     "train15": ["Côte-de-Liesse"],
     "autobusExo": ["Deux-Montagnes", "Gare Centrale", "Panama", "Brossard"],
     "autocar": ["Gare Centrale", "Brossard"],
-    "stationnement": ["Deux-Montagnes", "Grand-Moulin", "Sainte-Dorothée", "Ile-Bigras", "Pierrefonds-Roxboro", "Sunnybrooke", "Bois-Franc", "Du Ruisseau", "Panama", "Brossard"],
+    "stationnement": [
+      "Deux-Montagnes",
+      "Grand-Moulin",
+      "Sainte-Dorothée",
+      "Ile-Bigras",
+      "Pierrefonds-Roxboro",
+      "Sunnybrooke",
+      "Bois-Franc",
+      "Du Ruisseau",
+      "Panama",
+      "Brossard"
+    ],
     "viaAmtrak": ["Gare Centrale"]
   }
 ]
