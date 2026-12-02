@@ -2,6 +2,8 @@ import { useContext } from "react";
 import styled from "styled-components";
 import { Contexte } from "../Contexte";
 import toutesLignes from "../donnees/toutesLignes";
+import * as pictosMetro from "../images/metro/indexImages";
+import * as pictosRem from "../images/rem/indexImages";
 
 const LigneChoisie = () => {
   const {
@@ -31,15 +33,15 @@ const LigneChoisie = () => {
         const estRem = ligne.rame === "rem";
         return (
           <BoutonLigne
-            $couleur={estRem ? "#fff" : ligne.hex[0]}
             key={index}
-            $limite={estRem}
+            src={
+              estRem
+                ? pictosRem[`rem${ligne.sigle.slice(3)}`]
+                : pictosMetro[`metro${ligne.sigle}`]
+            }
             onClick={() => choisirLigne(ligne)}
             $opaque={!lignesC1 || ligne.sigle === lignesC1.sigle ? 1 : 0.5}
-            $texte={ligne.sigle === "4" || estRem ? "var(--c1)" : "var(--c2)"}
-          >
-            {ligne.sigle}
-          </BoutonLigne>
+          ></BoutonLigne>
         );
       })}
     </Container>
@@ -51,30 +53,19 @@ const Container = styled.section`
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  button {
-    align-items: center;
-    border-radius: 50%;
-    display: flex;
-    height: 50px;
-    justify-content: center;
-    text-align: center;
-    font-weight: bold;
-    width: 50px;
-    &:hover {
-      opacity: 0.8;
-    }
-    @media screen and (max-width: 380px) {
-      height: 40px;
-      width: 40px;
-    }
-  }
 `;
 
-const BoutonLigne = styled.button`
-  background-color: ${({ $couleur }) => $couleur};
-  border: ${({ $limite }) => ($limite ? "2px solid var(--ub)" : "none")};
-  color: ${({ $texte }) => $texte};
+const BoutonLigne = styled.img`
+  cursor: pointer;
   opacity: ${({ $opaque }) => $opaque};
+  width: 50px;
+  &:hover {
+    opacity: 0.8;
+  }
+  @media screen and (max-width: 440px) {
+    height: 40px;
+    width: 40px;
+  }
 `;
 
 export default LigneChoisie;

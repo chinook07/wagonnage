@@ -1,6 +1,8 @@
 import { useContext, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faCaretLeft,
+  faCaretRight,
   faCircle,
   faCircleArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
@@ -40,7 +42,11 @@ const Directions = () => {
   if (directionsC2[1]) {
     return (
       <Container>
-        <p>Direction</p>
+        <p>
+          <FontAwesomeIcon icon={faCaretLeft} />
+          <span>Direction</span>
+          <FontAwesomeIcon icon={faCaretRight} />
+        </p>
         {directionsC2.map((term, index) => (
           <BoutonDir
             key={index}
@@ -62,10 +68,10 @@ const Directions = () => {
     );
   } else {
     return (
-      <p>
+      <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
         <span> Choisissez votre ligne de transport.</span>
-      </p>
+      </Instructions>
     );
   }
 };
@@ -76,12 +82,16 @@ const Container = styled.section`
   justify-content: center;
   p {
     order: 1;
+    margin: 15px 0;
+  }
+  @media screen and (max-width: 400px) {
+    gap: 4px;
   }
 `;
 
 const BoutonDir = styled.button`
   background-color: var(--c1);
-  border: 1px solid var(--c2);
+  /* border: 1px solid var(--c2); */
   color: var(--c2);
   opacity: ${({ $opaque }) => $opaque};
   &:first-of-type svg {
@@ -101,5 +111,10 @@ const BoutonDir = styled.button`
 const CercleColore = styled(FontAwesomeIcon)`
   color: ${({ couleur }) => couleur};
 `;
+
+const Instructions = styled.section`
+  font-size: large;
+  font-weight: bold;
+`
 
 export default Directions;

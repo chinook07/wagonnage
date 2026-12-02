@@ -61,10 +61,10 @@ const Rame = () => {
 
   if (sortiesC5 === undefined || portesC6 === undefined) {
     return dirChoisiC3 !== undefined ? (
-      <p>
+      <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
         <span> Choisissez votre destination.</span>
-      </p>
+      </Instructions>
     ) : null;
   }
 
@@ -261,5 +261,10 @@ const PictoLigne = styled(FontAwesomeIcon)`
 const PItalique = styled.p`
   font-style: italic;
 `;
+
+const Instructions = styled.section`
+  font-size: large;
+  font-weight: bold;
+`
 
 export default Rame;

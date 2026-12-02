@@ -40,10 +40,10 @@ const ListeStations = () => {
     lignesC1.ascenseur.some((element) => Object.hasOwn(element, arret));
   if (stationsC4 === undefined) {
     return lignesC1 ? (
-      <p>
+      <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
         <span> Choisissez votre direction.</span>
-      </p>
+      </Instructions>
     ) : null;
   }
   const stationsOrdonnees =
@@ -299,5 +299,10 @@ const Installations = styled.span`
   align-self: center;
   padding: 10px 0;
 `;
+
+const Instructions = styled.section`
+  font-size: large;
+  font-weight: bold;
+`
 
 export default ListeStations;
