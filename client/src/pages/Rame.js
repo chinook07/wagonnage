@@ -1,9 +1,11 @@
+import React from "react";
 import styled from "styled-components";
 import { useEffect, useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRightFromBracket,
   faElevator,
+  faCircle,
   faCircleArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { Contexte } from "../Contexte";
@@ -79,6 +81,13 @@ const Rame = () => {
       typeof porte === "number" ? porte === num : porte.voiture === num,
     );
 
+  const couleurCercle = [
+    { ligne: "1", couleur: "u1" },
+    { ligne: "2", couleur: "u2" },
+    { ligne: "4", couleur: "u4" },
+    { ligne: "5", couleur: "u5" },
+  ];
+
   return (
     <Container>
       <table>
@@ -105,52 +114,131 @@ const Rame = () => {
           </tr>
         </tbody>
       </table>
-      {portesC6[0] && portesC6[0].sortie && (
+      {typeof portesC6[0] === "number" && (
         <ul>
-          <ul>
-            {Object.entries(
-              portesC6.reduce((groupes, sortie) => {
-                if (!groupes[sortie.sortie]) {
-                  groupes[sortie.sortie] = [];
-                }
-
-                groupes[sortie.sortie].push(sortie.voiture);
-                return groupes;
-              }, {}),
-            ).map(([sortie, voitures]) => (
-              <li key={sortie}>
-                Voiture{voitures.length > 1 ? "s" : ""} {voitures.join(", ")} :{" "}
-                {sortie}
-              </li>
-            ))}
-          </ul>
+          <li>
+            <span>Sortie par la voiture </span>
+            {portesC6.length > 1 ? (
+              portesC6.map((porte, index) => (
+                <React.Fragment key={index}>
+                  {portesC6.length === 2 && index !== 0 && <span> et </span>}
+                  {portesC6.length > 2 && index !== 0 && <span>, </span>}
+                  <span key={index}>{porte}</span>
+                </React.Fragment>
+              ))
+            ) : (
+              <span>{portesC6[0]}</span>
+            )}
+          </li>
         </ul>
       )}
+
+      {portesC6[0] && portesC6[0].sortie && (
+        <ul>
+          {Object.entries(
+            portesC6.reduce((groupes, sortie) => {
+              if (!groupes[sortie.sortie]) {
+                groupes[sortie.sortie] = [];
+              }
+
+              groupes[sortie.sortie].push(sortie.voiture);
+              return groupes;
+            }, {}),
+          ).map(([sortie, voitures]) => {
+            const lignes = [
+              ...sortie.matchAll(
+                /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
+              ),
+            ];
+
+            const destination = sortie
+              .replace(/ligne\s*\d+\s*–\s*\w+(?:\s*\([^)]*\))?/gi, "")
+              .replace(/,\s*/g, ", ")
+              .trim();
+
+            return (
+              <li key={sortie}>
+                {lignes.map((ligne, index) => {
+                  const numero = ligne[1];
+                  const terminus = ligne[2];
+
+                  const bonneCouleur = couleurCercle.find(
+                    (line) => line.ligne === numero,
+                  );
+
+                  return (
+                    <React.Fragment key={`${numero}-${index}`}>
+                      {index > 0 && ", "}
+                      <span>{index === 0 ? "Ligne" : "ligne"} </span>
+                      {bonneCouleur && (
+                        <PictoLigne
+                          aria-label={numero}
+                          icon={faCircle}
+                          $couleur={bonneCouleur.couleur}
+                        />
+                      )}
+                      {terminus && <span>{terminus.startsWith("et") ? " " : " ("}{terminus}{terminus.startsWith("et") ? "" : ")"}</span>}
+                    </React.Fragment>
+                  );
+                })}
+                {destination && <span> {destination}</span>}
+                <span> : voiture {voitures.join(", ")}</span>
+              </li>
+              // <li key={sortie}>
+              //   {lignes.map((ligne, index) => {
+              //     const bonneCouleur = couleurCercle.find(
+              //       (line) => line.ligne === ligne,
+              //     );
+
+              //     return bonneCouleur ? (
+              //       <React.Fragment key={`${ligne}-${index}`}>
+              //         {index > 0 && ", "}
+              //         <span>{index === 0 ? "Ligne" : "ligne"} </span>
+              //         <PictoLigne
+              //           icon={faCircle}
+              //           $couleur={bonneCouleur.couleur}
+              //         />
+              //         {index === lignes.length - 1 && " "}
+              //       </React.Fragment>
+              //     ) : null;
+              //   })}
+
+              //   {destination && <span>{destination} </span>}
+              //   <span>: {voitures.join(", ")}</span>
+              // </li>
+            );
+          })}
+        </ul>
+      )}
+      {porteAscC7 !== undefined && (
+        <p>Accès vers l'ascenseur par la voiture {porteAscC7}</p>
+      )}
       {debarqueGaucheC8 && (
-        <p>
+        <PItalique>
           {lignesC1.rame === "rem"
             ? "Les portes s'ouvriront sur le côté... gauche."
             : "Ouverture des portes de l'autre côté."}
-        </p>
+        </PItalique>
       )}
     </Container>
   );
 };
 
 const Container = styled.section`
-  margin-top: 15px;
   table {
     border: 2px solid var(--c2);
     border-radius: 10px 10px 0 0;
     margin: 0 auto;
   }
   thead tr th {
-    border-bottom: 2px solid var(--c2);
     padding: 5px;
     width: 25px;
   }
   tbody tr {
     vertical-align: top;
+    td {
+      border: 1px solid var(--c2);
+    }
   }
   ul {
     list-style: none;
@@ -164,6 +252,14 @@ const Container = styled.section`
 
 const SortieGauche = styled(FontAwesomeIcon)`
   transform: rotate(${({ $senssortie }) => $senssortie});
+`;
+
+const PictoLigne = styled(FontAwesomeIcon)`
+  color: var(--${(props) => props.$couleur});
+`;
+
+const PItalique = styled.p`
+  font-style: italic;
 `;
 
 export default Rame;

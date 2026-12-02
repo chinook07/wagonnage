@@ -23,7 +23,7 @@
         "De L'Église": [
           [
             {
-              "sortie": "de l'Église",
+              "sortie": "De l'Église",
               "voiture": 4
             },
             {
@@ -37,7 +37,7 @@
               "voiture": 1
             },
             {
-              "sortie": "de l'Église",
+              "sortie": "De l'Église",
               "voiture": 6
             }
           ]
@@ -53,73 +53,73 @@
         "Lionel-Groulx": [
           [
             {
-              "sortie": "ligne orange (Montmorency)",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 1
             },
             {
-              "sortie": "ligne orange",
+              "sortie": "Ligne 2 – orange",
               "voiture": 2
             },
             {
-              "sortie": "ligne orange (Montmorency)",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 3
             },
             {
-              "sortie": "ligne orange",
+              "sortie": "Ligne 2 – orange",
               "voiture": 4
             },
             {
-              "sortie": "ligne orange",
+              "sortie": "Ligne 2 – orange",
               "voiture": 6
             },
             {
-              "sortie": "ligne orange (Montmorency)",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 7
             },
             {
-              "sortie": "ligne orange, Atwater",
+              "sortie": "Ligne 2 – orange et sortie extérieure",
               "voiture": 8
             },
             {
-              "sortie": "ligne orange (Montmorency)",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 9
             }
           ],
           [
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 1
             },
             {
-              "sortie": "ligne orange, Atwater",
+              "sortie": "Ligne 2 – orange et sortie extérieure",
               "voiture": 2
             },
             {
-              "sortie": "ligne orange",
+              "sortie": "Ligne 2 – orange",
               "voiture": 3
             },
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 4
             },
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 5
             },
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 6
             },
             {
-              "sortie": "ligne orange",
+              "sortie": "Ligne 2 – orange",
               "voiture": 7
             },
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 8
             },
             {
-              "sortie": "ligne orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 9
             }
           ]
@@ -165,21 +165,21 @@
         "McGill": [
           [
             {
-              "sortie": "Union, Ste-Catherine, de Maisonneuve",
+              "sortie": "Union, Ste-Catherine et de Maisonneuve",
               "voiture": 2
             },
             {
-              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine, de Maisonneuve",
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
               "voiture": 6
             }
           ],
           [
             {
-              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine, de Maisonneuve",
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
               "voiture": 4
             },
             {
-              "sortie": "Union, Ste-Catherine, de Maisonneuve",
+              "sortie": "Union, Ste-Catherine et de Maisonneuve",
               "voiture": 8
             }
           ]
@@ -193,13 +193,13 @@
               "voiture": 3
             },
             {
-              "sortie": "de Bleury",
+              "sortie": "De Bleury",
               "voiture": 9
             }
           ],
           [
             {
-              "sortie": "de Bleury",
+              "sortie": "De Bleury",
               "voiture": 1
             },
             {
@@ -218,27 +218,27 @@
       {
         "Berri-UQAM": [
           [
-            { "sortie": "ligne orange (Montmorency)", "voiture": 1 },
-            { "sortie": "ligne orange (Montmorency)", "voiture": 2 },
-            { "sortie": "ligne orange (Montmorency)", "voiture": 3 },
+            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 1 },
+            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 2 },
+            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 3 },
             {
-              "sortie": "ligne orange (Montmorency), sorties extérieures",
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
               "voiture": 4
             },
             {
-              "sortie": "ligne orange (Côte-Vertu), sorties extérieures",
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
               "voiture": 5
             },
-            { "sortie": "ligne jaune", "voiture": 8 }
+            { "sortie": "Ligne 4 – jaune", "voiture": 8 }
           ],
           [
-            { "sortie": "ligne jaune", "voiture": 1 },
+            { "sortie": "Ligne 4 – jaune", "voiture": 1 },
             {
-              "sortie": "ligne orange (Côte-Vertu), sorties extérieures",
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
               "voiture": 3
             },
-            { "sortie": "sorties extérieures", "voiture": 5 },
-            { "sortie": "ligne orange (Montmorency)", "voiture": 8 }
+            { "sortie": "Sorties extérieures", "voiture": 5 },
+            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 8 }
           ]
         ]
       },
@@ -329,7 +329,7 @@
         "Place-des-Arts": [3, 7]
       },
       {
-        "Berri-UQAM": [4, 3]
+        "Berri-UQAM": [8, 6]
       },
       {
         "Préfontaine": [7, 3]
@@ -343,7 +343,36 @@
       {
         "Honoré-Beaugrand": [3, null]
       }
-    ]
+    ],
+    "escRoulants": [
+      {
+        "Peel": [
+          [4, 7],
+          [3, 6]
+        ]
+      },
+      {
+        "McGill": [
+          [2, 6],
+          [4, 8]
+        ]
+      },
+      {
+        "Berri-UQAM": [
+          [1, 2, 3, 4, 5, 8],
+          [1, 3, 5, 8]
+        ]
+      }
+    ],
+    "metro2": ["Lionel-Groulx", "Berri-UQAM"],
+    "metro4": ["Berri-UQAM"],
+    "remA1": ["McGill"],
+    "remA3": ["McGill"],
+    "remA4": ["McGill"],
+    "autobusExo": ["Angrignon", "Radisson"],
+    "autocar": ["Berri-UQAM"],
+    "srb": ["Pie-IX"],
+    "stationnement": ["Angrignon", "Radisson"]
   },
   {
     "sigle": "2",
@@ -361,13 +390,13 @@
               "voiture": 1
             },
             {
-              "sortie": "du Collège",
+              "sortie": "Du Collège",
               "voiture": 9
             }
           ],
           [
             {
-              "sortie": "du Collège",
+              "sortie": "Du Collège",
               "voiture": 1
             },
             {
@@ -417,37 +446,37 @@
         "Snowdon": [
           [
             {
-              "sortie": "ligne bleue, Queen-Mary",
+              "sortie": "Ligne 5 – bleue et sortie extérieure",
               "voiture": 2
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 4
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 6
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 8
             }
           ],
           [
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 2
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 4
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 6
             },
             {
-              "sortie": "ligne bleue, Queen-Mary",
+              "sortie": "Ligne 5 – bleue et sortie extérieure",
               "voiture": 8
             }
           ]
@@ -469,73 +498,73 @@
         "Lionel-Groulx": [
           [
             {
-              "sortie": "ligne verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 1
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand), Atwater",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand) et sortie extérieure",
               "voiture": 2
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 3
             },
             {
-              "sortie": "ligne verte, Atwater",
+              "sortie": "Ligne 1 – verte et sortie extérieure",
               "voiture": 4
             },
             {
-              "sortie": "ligne verte",
+              "sortie": "Ligne 1 – verte",
               "voiture": 6
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 7
             },
             {
-              "sortie": "ligne verte",
+              "sortie": "Ligne 1 – verte",
               "voiture": 8
             },
             {
-              "sortie": "ligne verte",
+              "sortie": "Ligne 1 – verte",
               "voiture": 9
             }
           ],
           [
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 1
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 2
             },
             {
-              "sortie": "ligne verte",
+              "sortie": "Ligne 1 – verte",
               "voiture": 3
             },
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 4
             },
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 5
             },
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 6
             },
             {
-              "sortie": "ligne verte (Angrignon), Atwater",
+              "sortie": "Ligne 1 – verte (Angrignon) et sortie extérieure",
               "voiture": 7
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand), Atwater",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand), Atwater",
               "voiture": 8
             },
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 9
             }
           ]
@@ -575,37 +604,37 @@
         "Berri-UQAM": [
           [
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 5
             },
             {
-              "sortie": "ligne verte (Angrignon), sorties extérieures",
+              "sortie": "Ligne 1 – verte (Angrignon) et sorties extérieures",
               "voiture": 6
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 7
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand), ligne jaune, sorties extérieures",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand), ligne 4 – jaune et sorties extérieures",
               "voiture": 8
             },
             {
-              "sortie": "ligne jaune",
+              "sortie": "Ligne 4 – jaune",
               "voiture": 9
             }
           ],
           [
             {
-              "sortie": "ligne jaune",
+              "sortie": "Ligne 4 – jaune",
               "voiture": 2
             },
             {
-              "sortie": "ligne verte, ligne jaune, sorties extérieures",
+              "sortie": "Ligne 1 – verte, ligne 4 – jaune et sorties extérieures",
               "voiture": 3
             },
             {
-              "sortie": "ligne verte (Angrignon)",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 5
             }
           ]
@@ -658,15 +687,24 @@
       },
       {
         "Jean-Talon": [
-          4,
           [
             {
-              "sortie": "ligne bleue, sorties extérieures",
+              "sortie": "Ligne 5 – bleue et Saint-Hubert",
               "voiture": 4
             },
             {
-              "sortie": "ligne bleue",
+              "sortie": "Jean-Talon",
               "voiture": 7
+            }
+          ],
+          [
+            {
+              "sortie": "Jean-Talon",
+              "voiture": 3
+            },
+            {
+              "sortie": "Ligne 5 – bleue et Saint-Hubert",
+              "voiture": 6
             }
           ]
         ]
@@ -722,6 +760,9 @@
         "Vendôme": [4, 6]
       },
       {
+        "Place-Saint-Henri": [1, 6]
+      },
+      {
         "Lionel-Groulx": [3, 5]
       },
       {
@@ -757,30 +798,52 @@
       {
         "Montmorency": [6, null]
       }
-    ]
+    ],
+    "metro1": ["Lionel-Groulx", "Berri-UQAM"],
+    "metro4": ["Berri-UQAM"],
+    "metro5": ["Snowdon", "Jean-Talon"],
+    "remA1": ["Bonaventure"],
+    "remA3": ["Bonaventure"],
+    "remA4": ["Bonaventure"],
+    "train11": ["Vendôme", "Lucien-L'Allier"],
+    "train12": ["Vendôme", "Lucien-L'Allier", "De La Concorde"],
+    "train13": ["Bonaventure"],
+    "train14": ["Vendôme", "Lucien-L'Allier"],
+    "train15": ["Sauvé"],
+    "autobusExo": [
+      "Côte-Vertu",
+      "Bonaventure",
+      "Henri-Bourassa",
+      "Cartier",
+      "Montmorency"
+    ],
+    "autocar": ["Bonaventure", "Berri-UQAM", "Cartier"],
+    "navetteFluviale": ["Champ-de-Mars"],
+    "stationnement": ["Namur", "Cartier", "De La Concorde", "Montmorency"],
+    "viaAmtrak": ["Bonaventure"]
   },
   {
     "sigle": "4",
     "ligne": "4 – jaune",
-    "terminus": ["Berri-UQAM", "Longueuil–UDS"],
+    "terminus": ["Berri-UQAM", "Longueuil–UdS"],
     "stations": [
       {
         "Berri-UQAM": [
           null,
           [
             {
-              "sortie": "ligne verte (Angrignon), ligne orange, sorties extérieures",
+              "sortie": "Ligne 1 – verte (Angrignon), ligne 2 – orange et sorties extérieures",
               "voiture": 2
             },
             {
-              "sortie": "ligne verte (Honoré-Beaugrand), ligne orange, sorties extérieures",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand), ligne 2 – orange et sorties extérieures",
               "voiture": 5
             }
           ]
         ]
       },
       {
-        "Parc-Jean-Drapeau": [
+        "Jean-Drapeau": [
           [2, 5],
           [2, 5]
         ]
@@ -797,9 +860,15 @@
     "mauvaisSens": [[], []],
     "ascenseur": [
       {
-        "Parc-Jean-Drapeau": [5, 5]
+        "Jean-Drapeau": [5, 5]
       }
-    ]
+    ],
+    "metro1": ["Berri-UQAM"],
+    "metro2": ["Berri-UQAM"],
+    "autobusExo": ["Longueuil–Université-de-Sherbrooke"],
+    "autocar": ["Berri-UQAM", "Longueuil–Université-de-Sherbrooke"],
+    "navetteFluviale": ["Jean-Drapeau"],
+    "stationnement": ["Longueuil–Université-de-Sherbrooke"]
   },
   {
     "sigle": "5",
@@ -837,21 +906,21 @@
         "Jean-Talon": [
           [
             {
-              "sortie": "St-Hubert",
+              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
               "voiture": 1
             },
             {
-              "sortie": "Jean-Talon",
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
               "voiture": 6
             }
           ],
           [
             {
-              "sortie": "Jean-Talon",
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
               "voiture": 1
             },
             {
-              "sortie": "St-Hubert",
+              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
               "voiture": 4
             }
           ]
@@ -931,7 +1000,12 @@
       {
         "D'Iberville": [1, 6]
       }
-    ]
+    ],
+    "metro2": ["Snowdon", "Jean-Talon"],
+    "remA1": ["Édouard-Montpetit"],
+    "remA3": ["Édouard-Montpetit"],
+    "remA4": ["Édouard-Montpetit"],
+    "train12": ["Parc"]
   },
   {
     "sigle": "A1-A3",
@@ -1102,7 +1176,31 @@
       {
         "Brossard": [1, null]
       }
-    ]
+    ],
+    "metro1": ["McGill"],
+    "metro2": ["Gare Centrale"],
+    "metro5": ["Édouard-Montpetit"],
+    "remA4": [
+      "Bois-Franc",
+      "Du Ruisseau",
+      "Montpellier",
+      "Côte-de-Liesse",
+      "Ville-de-Mont-Royal",
+      "Canora",
+      "Édouard-Montpetit",
+      "McGill",
+      "Gare Centrale",
+      "Ile-des-Soeurs",
+      "Panama",
+      "Du Quartier",
+      "Brossard"
+    ],
+    "train13": ["Gare Centrale"],
+    "train15": ["Côte-de-Liesse"],
+    "autobusExo": ["Anse-à-l'Orme", "Gare Centrale", "Panama", "Brossard"],
+    "autocar": ["Gare Centrale", "Brossard"],
+    "stationnement": ["Anse-à-l'Orme", "Fairview–Pointe-Claire", "Des Sources", "Bois-Franc", "Du Ruisseau", "Panama", "Brossard"],
+    "viaAmtrak": ["Gare Centrale"]
   },
   {
     "sigle": "A1-A4",
@@ -1282,6 +1380,30 @@
       {
         "Brossard": [1, null]
       }
-    ]
+    ],
+    "metro1": ["McGill"],
+    "metro2": ["Gare Centrale"],
+    "metro5": ["Édouard-Montpetit"],
+    "remA3": [
+      "Bois-Franc",
+      "Du Ruisseau",
+      "Montpellier",
+      "Côte-de-Liesse",
+      "Ville-de-Mont-Royal",
+      "Canora",
+      "Édouard-Montpetit",
+      "McGill",
+      "Gare Centrale",
+      "Ile-des-Soeurs",
+      "Panama",
+      "Du Quartier",
+      "Brossard"
+    ],
+    "train13": ["Gare Centrale"],
+    "train15": ["Côte-de-Liesse"],
+    "autobusExo": ["Deux-Montagnes", "Gare Centrale", "Panama", "Brossard"],
+    "autocar": ["Gare Centrale", "Brossard"],
+    "stationnement": ["Deux-Montagnes", "Grand-Moulin", "Sainte-Dorothée", "Ile-Bigras", "Pierrefonds-Roxboro", "Sunnybrooke", "Bois-Franc", "Du Ruisseau", "Panama", "Brossard"],
+    "viaAmtrak": ["Gare Centrale"]
   }
 ]

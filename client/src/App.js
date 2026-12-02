@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Element } from "react-scroll";
 import Entete from "./comp/Entete";
 import Pied from "./comp/Pied";
 import LigneChoisie from "./pages/LigneChoisie";
@@ -17,9 +18,11 @@ const App = () => {
         <EtatMetro />
         <LigneChoisie />
         <Directions />
-        <Rame />
         <ListeStations />
-        <Rame />
+        <Element name="laRame">
+          <Rame />
+        </Element>
+        {/* <Rame /> */}
         <APropos />
         <Liens />
       </GrosContenant>
@@ -30,6 +33,6 @@ const App = () => {
 
 const GrosContenant = styled.main`
   padding-bottom: 50px;
-`
+`;
 
 export default App;

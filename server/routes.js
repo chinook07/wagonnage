@@ -1,3 +1,16 @@
+const fs = require("fs");
+const path = require("path");
+
+const logError = (error) => {
+  const message = `${new Date().toISOString()}\n${error.stack || error}\n\n`;
+
+  try {
+    fs.appendFileSync(path.join(__dirname, "debug.log"), message);
+  } catch (logError) {
+    console.error("Unable to write debug.log:", logError);
+  }
+};
+
 const express = require("express");
 const router = express.Router();
 
@@ -16,6 +29,7 @@ router.get("/metro", async (req, res) => {
     res.json(resultat);
   } catch (error) {
     console.error("Erreur STM :", error);
+    log(error);
     res.status(502).json({
       error: "Impossible de récupérer l'état du métro",
     });

@@ -1,3 +1,6 @@
+console.log("STM_API_KEY exists:", !!process.env.STM_API_KEY);
+console.log("STM_API_KEY length:", process.env.STM_API_KEY?.length);
+
 const obtenirEtatMetro = async () => {
   const response = await fetch(
     "https://api.stm.info/pub/od/i3/v2/messages/etatservice",

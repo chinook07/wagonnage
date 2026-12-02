@@ -5,6 +5,15 @@ const cors = require("cors");
 
 const app = express();
 
+const fs = require("fs");
+
+const log = (message) => {
+  fs.appendFileSync(
+    __dirname + "/debug.log",
+    new Date().toISOString() + " " + message + "\n"
+  );
+};
+
 app.use(express.json());
 
 const allowedOrigins = [
@@ -39,4 +48,8 @@ app.get("/health", (req, res) => {
 });
 
 // Passenger manages the listening port
-app.listen();
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, () => {
+  console.log(`API running on port ${PORT}`);
+});

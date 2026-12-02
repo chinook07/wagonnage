@@ -1,13 +1,19 @@
 import { useEffect, useContext } from "react";
+import { Link as ScrollLink } from "react-scroll";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircle,
   faWheelchair,
   faAnglesDown,
   faCircleArrowRight,
+  faTrain,
 } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components";
 import { Contexte } from "../Contexte";
+import * as signaMetro from "../images/metro/indexImages";
+import * as signaRem from "../images/rem/indexImages";
+import * as signaTrains from "../images/trainExo/indexImages";
+import * as signaletique from "../images/indexImages";
 
 const ListeStations = () => {
   const {
@@ -44,6 +50,8 @@ const ListeStations = () => {
     dirChoisiC3 === 1 ? stationsC4 : [...stationsC4].reverse();
   const stationDepart = stationsOrdonnees[0];
 
+  console.log(lignesC1);
+
   return (
     <Container>
       <button disabled>
@@ -52,14 +60,83 @@ const ListeStations = () => {
         </Ruban>
         <NomStation>
           <span>{stationDepart} </span>
-          {possedeAscenseur(stationDepart) && (
-            <FontAwesomeIcon icon={faWheelchair} />
-          )}
           <FontAwesomeIcon icon={faAnglesDown} />
         </NomStation>
+        <Installations>
+          {possedeAscenseur(stationDepart) && (
+            <img
+              alt="accessible en fauteuil roulant"
+              src={signaletique.fauteuil}
+            />
+          )}
+          {lignesC1.metro1?.includes(stationDepart) && (
+            <img alt="métro 1" src={signaMetro.metro1} />
+          )}
+          {lignesC1.metro2?.includes(stationDepart) && (
+            <img alt="métro 2" src={signaMetro.metro2} />
+          )}
+          {lignesC1.metro4?.includes(stationDepart) && (
+            <img alt="métro 4" src={signaMetro.metro4} />
+          )}
+          {lignesC1.metro5?.includes(stationDepart) && (
+            <img alt="métro 5" src={signaMetro.metro5} />
+          )}
+          {lignesC1.remA1?.includes(stationDepart) && (
+            <img alt="métro 1" src={signaRem.remA1} />
+          )}
+          {lignesC1.remA3?.includes(stationDepart) && (
+            <img alt="métro 2" src={signaRem.remA3} />
+          )}
+          {lignesC1.remA4?.includes(stationDepart) && (
+            <img alt="métro 4" src={signaRem.remA4} />
+          )}
+          {lignesC1.train11?.includes(stationDepart) && (
+            <img alt="train exo 11" src={signaTrains.train11} />
+          )}
+          {lignesC1.train12?.includes(stationDepart) && (
+            <img alt="train exo 12" src={signaTrains.train12} />
+          )}
+          {lignesC1.train13?.includes(stationDepart) && (
+            <img alt="train exo 13" src={signaTrains.train13} />
+          )}
+          {lignesC1.train14?.includes(stationDepart) && (
+            <img alt="train exo 14" src={signaTrains.train14} />
+          )}
+          {lignesC1.train15?.includes(stationDepart) && (
+            <img alt="train exo 15" src={signaTrains.train15} />
+          )}
+          {lignesC1.autobusExo?.includes(stationDepart) && (
+            <img alt="terminus métropolitain" src={signaletique.autobusExo} />
+          )}
+          {lignesC1.autocar?.includes(stationDepart) && (
+            <img alt="autocar interurbain" src={signaletique.autocar} />
+          )}
+          {lignesC1.navetteFluviale?.includes(stationDepart) && (
+            <img alt="navette fluviale" src={signaletique.navetteFluviale} />
+          )}
+          {lignesC1.srb?.includes(stationDepart) && (
+            <img alt="srb" src={signaletique.srb} />
+          )}
+          ,
+          {lignesC1.stationnement?.includes(stationDepart) && (
+            <img
+              alt="stationnement incitatif"
+              src={signaletique.stationnement}
+            />
+          )}
+          {lignesC1.viaAmtrak?.includes(stationDepart) && (
+            <img alt="train interurbain" src={signaletique.viaAmtrak} />
+          )}
+        </Installations>
       </button>
       {stationsOrdonnees.slice(1).map((arret, index) => (
-        <button key={index} onClick={() => choisirStation(arret)}>
+        <ScrollLink
+          key={index}
+          onClick={() => choisirStation(arret)}
+          offset={-300}
+          smooth={true}
+          to="laRame"
+        >
           <Ruban $couleur={lignesC1.hex[0]}>
             <CercleStation
               icon={faCircle}
@@ -73,11 +150,74 @@ const ListeStations = () => {
                 : "normal"
             }
           >
-            <span>{arret}</span>
-            {possedeAscenseur(arret) && <FontAwesomeIcon icon={faWheelchair} />}
-            {/* {index === stationsOrdonnees.slice(1).length - 1 && <span> : terminus</span>} */}
+            {arret}
           </NomStation>
-        </button>
+          <Installations>
+            {possedeAscenseur(arret) && (
+              <img
+                alt="accessible en fauteuil roulant"
+                src={signaletique.fauteuil}
+              />
+            )}
+            {lignesC1.metro1?.includes(arret) && (
+              <img alt="métro 1" src={signaMetro.metro1} />
+            )}
+            {lignesC1.metro2?.includes(arret) && (
+              <img alt="métro 2" src={signaMetro.metro2} />
+            )}
+            {lignesC1.metro4?.includes(arret) && (
+              <img alt="métro 4" src={signaMetro.metro4} />
+            )}
+            {lignesC1.metro5?.includes(arret) && (
+              <img alt="métro 5" src={signaMetro.metro5} />
+            )}
+            {lignesC1.remA1?.includes(arret) && (
+              <img alt="métro 1" src={signaRem.remA1} />
+            )}
+            {lignesC1.remA3?.includes(arret) && (
+              <img alt="métro 2" src={signaRem.remA3} />
+            )}
+            {lignesC1.remA4?.includes(arret) && (
+              <img alt="métro 4" src={signaRem.remA4} />
+            )}
+            {lignesC1.train11?.includes(arret) && (
+              <img alt="train exo 11" src={signaTrains.train11} />
+            )}
+            {lignesC1.train12?.includes(arret) && (
+              <img alt="train exo 12" src={signaTrains.train12} />
+            )}
+            {lignesC1.train13?.includes(arret) && (
+              <img alt="train exo 13" src={signaTrains.train13} />
+            )}
+            {lignesC1.train14?.includes(arret) && (
+              <img alt="train exo 14" src={signaTrains.train14} />
+            )}
+            {lignesC1.train15?.includes(arret) && (
+              <img alt="train exo 15" src={signaTrains.train15} />
+            )}
+            {lignesC1.autobusExo?.includes(arret) && (
+              <img alt="terminus métropolitain" src={signaletique.autobusExo} />
+            )}
+            {lignesC1.autocar?.includes(arret) && (
+              <img alt="autocar interurbain" src={signaletique.autocar} />
+            )}
+            {lignesC1.navetteFluviale?.includes(arret) && (
+              <img alt="navette fluviale" src={signaletique.navetteFluviale} />
+            )}
+            {lignesC1.srb?.includes(arret) && (
+              <img alt="srb" src={signaletique.srb} />
+            )}
+            {lignesC1.stationnement?.includes(arret) && (
+              <img
+                alt="stationnement incitatif"
+                src={signaletique.stationnement}
+              />
+            )}
+            {lignesC1.viaAmtrak?.includes(arret) && (
+              <img alt="train interurbain" src={signaletique.viaAmtrak} />
+            )}
+          </Installations>
+        </ScrollLink>
       ))}
     </Container>
   );
@@ -86,10 +226,11 @@ const ListeStations = () => {
 const Container = styled.section`
   display: flex;
   flex-direction: column;
-  margin: 0 auto;
-  max-width: fit-content;
-  button {
+  justify-content: center;
+  max-width: 100%;
+  > * {
     background-color: initial;
+    cursor: pointer;
     display: flex;
     padding: 0;
     &:disabled {
@@ -99,35 +240,64 @@ const Container = styled.section`
     &:hover {
       background-color: var(--c1);
     }
-    &:first-child div:first-child {
-      border-radius: 50% 50% 0 0;
+    &:first-child span:first-child {
+      border-radius: 50px 50px 0 0;
     }
-    &:last-child div:first-child {
-      border-radius: 0 0 50% 50%;
+    &:last-child span:first-child {
+      border-radius: 0 0 50px 50px;
+    }
+    img {
+      width: 25px;
+      @media screen and (max-width: 440px) {
+        width: 22px;
+      }
     }
   }
 `;
 
-const Ruban = styled.div`
+// gauche
+
+const Ruban = styled.span`
   align-items: center;
   background-color: ${({ $couleur }) => $couleur};
   display: flex;
   color: var(--c2);
   justify-content: center;
-  width: 40px;
+  width: 30px;
+  @media screen and (max-width: 440px) {
+    width: 20px;
+  }
 `;
 
 const CercleStation = styled(FontAwesomeIcon)`
   color: ${({ $couleur }) => $couleur};
+  width: 16px;
+  @media screen and (max-width: 440px) {
+    width: 12px;
+  }
 `;
 
-const NomStation = styled.div`
+// milieu
+
+const NomStation = styled.span`
+  align-self: center;
   color: var(--c2);
   font-weight: ${({ $poids }) => $poids};
   padding: 10px;
+  /* transform: ; */
   svg {
     margin-left: 5px;
   }
+  @media screen and (max-width: 420px) {
+    font-size: small;
+  };
+`;
+
+// droite
+
+const Installations = styled.span`
+  align-self: center;
+  padding: 10px 0;
 `;
 
 export default ListeStations;
