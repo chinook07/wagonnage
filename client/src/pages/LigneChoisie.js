@@ -1,9 +1,9 @@
-import { useContext } from "react";
-import styled from "styled-components";
 import { Contexte } from "../Contexte";
-import toutesLignes from "../donnees/toutesLignes";
+import { useContext } from "react";
 import * as pictosMetro from "../images/metro/indexImages";
 import * as pictosRem from "../images/rem/indexImages";
+import styled from "styled-components";
+import toutesLignes from "../donnees/toutesLignes";
 
 const LigneChoisie = () => {
   const {

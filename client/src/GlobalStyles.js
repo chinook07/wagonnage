@@ -31,9 +31,9 @@ export default createGlobalStyle`
         padding: 10px;
     }
     p {
-        margin: 15px;
+        /* margin: 15px; */
     }
     section {
-        margin: 15px;
+        padding: 15px;
     }
 `;

@@ -1,19 +1,19 @@
-import React from "react";
-import styled from "styled-components";
+import { Contexte } from "../Contexte";
 import { ExternalLink } from "react-external-link";
-import { useEffect, useContext } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRightFromBracket,
-  faElevator,
   faCircle,
   faCircleArrowRight,
+  faElevator,
   faUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
-import { Contexte } from "../Contexte";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useEffect, useContext } from "react";
 import pagesMetro from "../donnees/pagesMetro.json";
-import plansQuartier from "../donnees/plansQuartier.json";
 import pagesRem from "../donnees/pagesRem.json";
+import plansQuartier from "../donnees/plansQuartier.json";
+import React from "react";
+import styled from "styled-components";
 
 const Rame = () => {
   const {
@@ -27,10 +27,6 @@ const Rame = () => {
     debarqueGaucheC8,
     setDebarqueGauche,
   } = useContext(Contexte);
-  //   console.log("C1", lignesC1);
-  //   console.log("C5", sortiesC5);
-  //   console.log("C6", portesC6);
-  //   console.log("C7", porteAscC7);
 
   useEffect(() => {
     if (sortiesC5 === undefined || !lignesC1) return;
@@ -42,14 +38,7 @@ const Rame = () => {
     if (!station) return;
 
     let donneesPourC6 = station[sortiesC5][vraiDirection];
-    // let tableauC6 = [];
     setPortes(Array.isArray(donneesPourC6) ? donneesPourC6 : [donneesPourC6]);
-    // if (Array.isArray(donneesPourC6)) {
-    //   setPortes(donneesPourC6);
-    // } else {
-    //   tableauC6.push(donneesPourC6);
-    //   setPortes(tableauC6);
-    // }
     let porteDelAsc = lignesC1.ascenseur.find((station) =>
       Object.hasOwn(station, sortiesC5),
     );
@@ -93,21 +82,14 @@ const Rame = () => {
     { ligne: "5", couleur: "u5" },
   ];
 
-  console.log(sortiesC5, "sortie C5");
   const urlPageMetro = pagesMetro.find(
-    (station) => station.station === sortiesC5
+    (station) => station.station === sortiesC5,
   );
-  console.log(urlPageMetro);
   const urlPlanQuartier = plansQuartier.find(
-    (station) => station.station === sortiesC5
-  );
-  console.log(urlPlanQuartier);
-
-  const urlPageRem = pagesRem.find(
-    (station) => station.station === sortiesC5
+    (station) => station.station === sortiesC5,
   );
 
-  console.log(urlPageRem);
+  const urlPageRem = pagesRem.find((station) => station.station === sortiesC5);
 
   return (
     <Container>
@@ -211,28 +193,6 @@ const Rame = () => {
                 {destination && <span> {destination}</span>}
                 <span> : voiture {voitures.join(", ")}</span>
               </li>
-              // <li key={sortie}>
-              //   {lignes.map((ligne, index) => {
-              //     const bonneCouleur = couleurCercle.find(
-              //       (line) => line.ligne === ligne,
-              //     );
-
-              //     return bonneCouleur ? (
-              //       <React.Fragment key={`${ligne}-${index}`}>
-              //         {index > 0 && ", "}
-              //         <span>{index === 0 ? "Ligne" : "ligne"} </span>
-              //         <PictoLigne
-              //           icon={faCircle}
-              //           $couleur={bonneCouleur.couleur}
-              //         />
-              //         {index === lignes.length - 1 && " "}
-              //       </React.Fragment>
-              //     ) : null;
-              //   })}
-
-              //   {destination && <span>{destination} </span>}
-              //   <span>: {voitures.join(", ")}</span>
-              // </li>
             );
           })}
         </ul>
@@ -249,7 +209,9 @@ const Rame = () => {
       )}
       <Liens>
         <li>
-          <ExternalLink href={lignesC1.rame === "rem" ? urlPageRem.url : urlPlanQuartier.url}>
+          <ExternalLink
+            href={lignesC1.rame === "rem" ? urlPageRem.url : urlPageMetro.url}
+          >
             <span>Fiche informative</span>
             <FontAwesomeIcon icon={faUpRightFromSquare} />
           </ExternalLink>

@@ -1,14 +1,14 @@
-import styled from "styled-components";
 import { Element } from "react-scroll";
-import Entete from "./comp/Entete";
-import Pied from "./comp/Pied";
-import LigneChoisie from "./pages/LigneChoisie";
-import Directions from "./pages/Directions";
-import ListeStations from "./pages/ListeStations";
-import Rame from "./pages/Rame";
-import EtatMetro from "./comp/EtatMetro";
 import APropos from "./comp/APropos";
+import Directions from "./pages/Directions";
+import Entete from "./comp/Entete";
+import EtatMetro from "./comp/EtatMetro";
 import Liens from "./comp/Liens";
+import LigneChoisie from "./pages/LigneChoisie";
+import ListeStations from "./pages/ListeStations";
+import Pied from "./comp/Pied";
+import Rame from "./pages/Rame";
+import styled from "styled-components";
 
 const App = () => {
   return (

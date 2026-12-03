@@ -1,6 +1,4 @@
-import { useEffect, useContext } from "react";
-import { Link as ScrollLink } from "react-scroll";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Contexte } from "../Contexte";
 import {
   faCircle,
   faWheelchair,
@@ -8,12 +6,14 @@ import {
   faCircleArrowRight,
   faTrain,
 } from "@fortawesome/free-solid-svg-icons";
-import styled from "styled-components";
-import { Contexte } from "../Contexte";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link as ScrollLink } from "react-scroll";
+import { useEffect, useContext } from "react";
+import * as signaletique from "../images/indexImages";
 import * as signaMetro from "../images/metro/indexImages";
 import * as signaRem from "../images/rem/indexImages";
 import * as signaTrains from "../images/trainExo/indexImages";
-import * as signaletique from "../images/indexImages";
+import styled from "styled-components";
 
 const ListeStations = () => {
   const {
@@ -49,8 +49,6 @@ const ListeStations = () => {
   const stationsOrdonnees =
     dirChoisiC3 === 1 ? stationsC4 : [...stationsC4].reverse();
   const stationDepart = stationsOrdonnees[0];
-
-  console.log(lignesC1);
 
   return (
     <Container>

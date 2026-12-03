@@ -1,7 +1,7 @@
+import { Contexte } from "../Contexte";
 import { useContext } from "react";
 import styled from "styled-components";
 import toutesLignes from '../donnees/toutesLignes';
-import { Contexte } from "../Contexte";
 
 const Lignes = () => {
   const { setLignes } = useContext(Contexte);
@@ -10,6 +10,8 @@ const Lignes = () => {
     setLignes(ligne);
     console.log(ligne.sigle);
   }
+
+  console.log("cccc");
 
   return (
     <Container>

@@ -1,12 +1,12 @@
-import styled from "styled-components";
-import { useState, useEffect, useContext } from "react";
-import { ExternalLink } from "react-external-link";
 import { Contexte } from "../Contexte";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { ExternalLink } from "react-external-link";
 import {
   faCircleCheck,
   faHourglassHalf,
 } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState, useEffect, useContext } from "react";
+import styled from "styled-components";
 
 const EtatMetro = () => {
   const { etatDuMetro, setEtatDuMetro } = useContext(Contexte);
@@ -38,8 +38,6 @@ const EtatMetro = () => {
         throw new Error(`Erreur API : ${response.status}`);
       }
       const data = await response.json();
-      // setEtatDuMetro(data.lignes);
-      // setToutBien(data.toutBien);
     } catch (error) {
       console.error("Erreur métro :", error);
     }
@@ -90,8 +88,6 @@ const EtatMetro = () => {
 
 const Container = styled.section`
   background-color: var(--u1a);
-  margin: 0;
-  padding: 15px 0;
   a,
   p {
     color: var(--c0);

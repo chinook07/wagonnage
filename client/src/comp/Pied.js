@@ -1,7 +1,5 @@
 import styled from "styled-components";
-import { ExternalLink } from "react-external-link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircle } from "@fortawesome/free-solid-svg-icons";
+import { ExternalLink } from "react-external-link"; 
 
 const Pied = () => {
   return (
@@ -15,7 +13,7 @@ const Container = styled.footer`
   background-color: var(--c2);
   bottom: 0;
   height: 50px;
-  padding: 10px;
+  padding: 10px 15px;
   position: fixed;
   width: 100%;
 `;
