@@ -230,6 +230,7 @@ const Rame = () => {
 };
 
 const Container = styled.section`
+  background-color: var(--c1);
   table {
     border: 2px solid var(--c2);
     border-radius: 10px 10px 0 0;
