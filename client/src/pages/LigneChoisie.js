@@ -33,14 +33,15 @@ const LigneChoisie = () => {
         const estRem = ligne.rame === "rem";
         return (
           <BoutonLigne
+            alt={"ligne " + ligne.ligne}
             key={index}
+            onClick={() => choisirLigne(ligne)}
+            $opaque={!lignesC1 || ligne.sigle === lignesC1.sigle ? 1 : 0.5}
             src={
               estRem
                 ? pictosRem[`rem${ligne.sigle.slice(3)}`]
                 : pictosMetro[`metro${ligne.sigle}`]
             }
-            onClick={() => choisirLigne(ligne)}
-            $opaque={!lignesC1 || ligne.sigle === lignesC1.sigle ? 1 : 0.5}
           ></BoutonLigne>
         );
       })}

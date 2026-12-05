@@ -28,7 +28,7 @@ const Liens = () => {
         <li>
           <ExternalLink
             href="http://stations.albertguillaumes.cat/"
-            hreflang="en"
+            hrefLang="en"
           >
             <FontAwesomeIcon icon={faMap} />
             <span>Schémas 3D des stations de métro (ANG)</span>

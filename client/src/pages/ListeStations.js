@@ -3,16 +3,18 @@ import {
   faCircle,
   faWheelchair,
   faAnglesDown,
+  faAnglesUp,
   faCircleArrowRight,
   faTrain,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link as ScrollLink } from "react-scroll";
-import { useEffect, useContext } from "react";
+import { useEffect, useContext, useState } from "react";
 import * as signaletique from "../images/indexImages";
 import * as signaMetro from "../images/metro/indexImages";
 import * as signaRem from "../images/rem/indexImages";
 import * as signaTrains from "../images/trainExo/indexImages";
+import Legende from "../comp/Legende";
 import styled from "styled-components";
 
 const ListeStations = () => {
@@ -25,6 +27,8 @@ const ListeStations = () => {
     setSorties,
   } = useContext(Contexte);
 
+  const [montrerLegende, setMontrerLegende] = useState(false);
+
   useEffect(() => {
     if (dirChoisiC3 === undefined || !lignesC1) return;
     const arrayStations = lignesC1.stations.map(
@@ -32,6 +36,10 @@ const ListeStations = () => {
     );
     setStations(arrayStations);
   }, [dirChoisiC3, lignesC1, setStations]);
+
+  const toggleLegende = () => {
+    montrerLegende ? setMontrerLegende(false) : setMontrerLegende(true);
+  };
 
   const choisirStation = (arret) => {
     setSorties(arret);
@@ -52,6 +60,13 @@ const ListeStations = () => {
 
   return (
     <Container>
+      <MontreLegende>
+        <button onClick={toggleLegende}>
+          <span>{montrerLegende ? "Cacher" : "Montrer"} légende </span>
+          <FontAwesomeIcon icon={montrerLegende ? faAnglesUp : faAnglesDown} />
+        </button>
+        {montrerLegende && <Legende />}
+      </MontreLegende>
       <button disabled>
         <Ruban $couleur={lignesC1.hex[0]}>
           <FontAwesomeIcon icon={faCircle} />
@@ -76,51 +91,17 @@ const ListeStations = () => {
           {lignesC1.metro4?.includes(stationDepart) && (
             <img alt="métro 4" src={signaMetro.metro4} />
           )}
-          {lignesC1.metro5?.includes(stationDepart) && (
-            <img alt="métro 5" src={signaMetro.metro5} />
-          )}
-          {lignesC1.remA1?.includes(stationDepart) && (
-            <img alt="métro 1" src={signaRem.remA1} />
-          )}
-          {lignesC1.remA3?.includes(stationDepart) && (
-            <img alt="métro 2" src={signaRem.remA3} />
-          )}
-          {lignesC1.remA4?.includes(stationDepart) && (
-            <img alt="métro 4" src={signaRem.remA4} />
-          )}
-          {lignesC1.train11?.includes(stationDepart) && (
-            <img alt="train exo 11" src={signaTrains.train11} />
-          )}
-          {lignesC1.train12?.includes(stationDepart) && (
-            <img alt="train exo 12" src={signaTrains.train12} />
-          )}
-          {lignesC1.train13?.includes(stationDepart) && (
-            <img alt="train exo 13" src={signaTrains.train13} />
-          )}
-          {lignesC1.train14?.includes(stationDepart) && (
-            <img alt="train exo 14" src={signaTrains.train14} />
-          )}
-          {lignesC1.train15?.includes(stationDepart) && (
-            <img alt="train exo 15" src={signaTrains.train15} />
-          )}
           {lignesC1.autobusExo?.includes(stationDepart) && (
             <img alt="terminus métropolitain" src={signaletique.autobusExo} />
           )}
-          {lignesC1.autocar?.includes(stationDepart) && (
-            <img alt="autocar interurbain" src={signaletique.autocar} />
-          )}
-          {lignesC1.navetteFluviale?.includes(stationDepart) && (
-            <img alt="navette fluviale" src={signaletique.navetteFluviale} />
-          )}
-          {lignesC1.srb?.includes(stationDepart) && (
-            <img alt="srb" src={signaletique.srb} />
-          )}
-          ,
           {lignesC1.stationnement?.includes(stationDepart) && (
             <img
               alt="stationnement incitatif"
               src={signaletique.stationnement}
             />
+          )}
+          {lignesC1.autocar?.includes(stationDepart) && (
+            <img alt="autocar interurbain" src={signaletique.autocar} />
           )}
           {lignesC1.viaAmtrak?.includes(stationDepart) && (
             <img alt="train interurbain" src={signaletique.viaAmtrak} />
@@ -193,23 +174,23 @@ const ListeStations = () => {
             {lignesC1.train15?.includes(arret) && (
               <img alt="train exo 15" src={signaTrains.train15} />
             )}
+            {lignesC1.srb?.includes(arret) && (
+              <img alt="srb" src={signaletique.srb} />
+            )}
             {lignesC1.autobusExo?.includes(arret) && (
               <img alt="terminus métropolitain" src={signaletique.autobusExo} />
             )}
-            {lignesC1.autocar?.includes(arret) && (
-              <img alt="autocar interurbain" src={signaletique.autocar} />
-            )}
             {lignesC1.navetteFluviale?.includes(arret) && (
               <img alt="navette fluviale" src={signaletique.navetteFluviale} />
-            )}
-            {lignesC1.srb?.includes(arret) && (
-              <img alt="srb" src={signaletique.srb} />
             )}
             {lignesC1.stationnement?.includes(arret) && (
               <img
                 alt="stationnement incitatif"
                 src={signaletique.stationnement}
               />
+            )}
+            {lignesC1.autocar?.includes(arret) && (
+              <img alt="autocar interurbain" src={signaletique.autocar} />
             )}
             {lignesC1.viaAmtrak?.includes(arret) && (
               <img alt="train interurbain" src={signaletique.viaAmtrak} />
@@ -226,7 +207,8 @@ const Container = styled.section`
   flex-direction: column;
   justify-content: center;
   max-width: 100%;
-  > * {
+  > button,
+  > a {
     background-color: initial;
     cursor: pointer;
     display: flex;
@@ -250,6 +232,13 @@ const Container = styled.section`
         width: 22px;
       }
     }
+  }
+`;
+
+const MontreLegende = styled.div`
+  width: fit-content;
+  button {
+    width: 100%;
   }
 `;
 
@@ -288,7 +277,7 @@ const NomStation = styled.span`
   }
   @media screen and (max-width: 420px) {
     font-size: small;
-  };
+  }
 `;
 
 // droite
@@ -301,6 +290,6 @@ const Installations = styled.span`
 const Instructions = styled.section`
   font-size: large;
   font-weight: bold;
-`
+`;
 
 export default ListeStations;

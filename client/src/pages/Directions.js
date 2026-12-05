@@ -8,7 +8,6 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useContext, useEffect } from "react";
 import styled from "styled-components";
-
 import toutesLignes from "../donnees/toutesLignes";
 
 const Directions = () => {
@@ -40,14 +39,11 @@ const Directions = () => {
     setDebarqueGauche(false);
   };
 
+  console.log(dirChoisiC3);
+
   if (directionsC2[1]) {
     return (
       <Container>
-        <p>
-          <FontAwesomeIcon icon={faCaretLeft} />
-          <span>Direction</span>
-          <FontAwesomeIcon icon={faCaretRight} />
-        </p>
         {directionsC2.map((term, index) => (
           <BoutonDir
             key={index}
@@ -56,13 +52,17 @@ const Directions = () => {
               dirChoisiC3 === undefined || index === dirChoisiC3 ? 1 : 0.5
             }
           >
-            {index === 0 && (
+            <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
+            {/* {index === 0 && (
               <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
-            )}
-            <span>{term}</span>
-            {index === 1 && (
+            )} */}
+            <TexteDir>
+              <span>Direction</span>
+              <span>{term}</span>
+            </TexteDir>
+            {/* {index === 1 && (
               <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
-            )}
+            )} */}
           </BoutonDir>
         ))}
       </Container>
@@ -78,11 +78,13 @@ const Directions = () => {
 };
 
 const Container = styled.section`
+  background-color: var(--c2);
   display: flex;
   gap: 10px;
   justify-content: center;
   p {
     align-items: center;
+    color: var(--c0);
     display: flex;
     order: 1;
     margin: 15px 0;
@@ -93,24 +95,28 @@ const Container = styled.section`
 `;
 
 const BoutonDir = styled.button`
+  align-items: center;
   background-color: var(--c1);
-  /* border: 1px solid var(--c2); */
   color: var(--c2);
+  display: flex;
+  gap: 5px;
   opacity: ${({ $opaque }) => $opaque};
-  &:first-of-type svg {
-    margin-right: 5px;
-  }
-  &:last-of-type {
-    order: 2;
-    svg {
-      margin-left: 5px;
-    }
-  }
+  padding: 8px;
   &:hover {
     opacity: 0.8;
   }
   @media screen and (max-width: 400px) {
     padding: 10px 5px;
+  }
+`;
+
+const TexteDir = styled.div`
+  font-family: "univers", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  span:first-child {
+    font-size: x-small;
   }
 `;
 
@@ -121,6 +127,6 @@ const CercleColore = styled(FontAwesomeIcon)`
 const Instructions = styled.section`
   font-size: large;
   font-weight: bold;
-`
+`;
 
 export default Directions;

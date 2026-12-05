@@ -15,8 +15,8 @@
       },
       {
         "Verdun": [
-          [4, 5],
-          [7, 9]
+          [2, 3],
+          [7, 8]
         ]
       },
       {
@@ -24,7 +24,7 @@
           [
             {
               "sortie": "De l'Église",
-              "voiture": 4
+              "voiture": 5
             },
             {
               "sortie": "Wellington",
@@ -69,7 +69,7 @@
               "voiture": 4
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange et sortie extérieure",
               "voiture": 6
             },
             {
@@ -115,7 +115,7 @@
               "voiture": 7
             },
             {
-              "sortie": "Ligne 2 – orange (Côte-Vertu)",
+              "sortie": "Ligne 2 – orange",
               "voiture": 8
             },
             {
@@ -157,8 +157,14 @@
       },
       {
         "Peel": [
-          [4, 5, 6, 7],
-          [3, 4, 5, 6]
+          [
+            { "sortie": "Peel et Stanley", "voiture": 4 },
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 7 }
+          ],
+          [
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 3 },
+            { "sortie": "Peel et Stanley", "voiture": 6 }
+          ]
         ]
       },
       {
@@ -320,7 +326,7 @@
         "Lionel-Groulx": [6, 5]
       },
       {
-        "Atwater": [2, 8]
+        "Atwater": [5, 5]
       },
       {
         "McGill": [9, 1]
@@ -510,7 +516,7 @@
               "voiture": 3
             },
             {
-              "sortie": "Ligne 1 – verte et sortie extérieure",
+              "sortie": "Ligne 1 – verte",
               "voiture": 4
             },
             {
@@ -526,7 +532,7 @@
               "voiture": 8
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 9
             }
           ],
@@ -536,7 +542,7 @@
               "voiture": 1
             },
             {
-              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
+              "sortie": "Ligne 1 – verte",
               "voiture": 2
             },
             {
@@ -556,11 +562,11 @@
               "voiture": 6
             },
             {
-              "sortie": "Ligne 1 – verte (Angrignon) et sortie extérieure",
+              "sortie": "Ligne 1 – verte",
               "voiture": 7
             },
             {
-              "sortie": "Ligne 1 – verte (Honoré-Beaugrand), Atwater",
+              "sortie": "Ligne 1 – verte et sortie extérieure",
               "voiture": 8
             },
             {
@@ -572,8 +578,8 @@
       },
       {
         "Georges-Vanier": [
-          [6, 7],
-          [3, 4]
+          [5, 6],
+          [4, 5]
         ]
       },
       {
@@ -769,7 +775,7 @@
         "Bonaventure": [6, 4]
       },
       {
-        "Place-d'Armes": [7, 3]
+        "Place-d'Armes": [8, 2]
       },
       {
         "Champ-de-Mars": [4, 6]

@@ -30,10 +30,13 @@ export default createGlobalStyle`
         cursor: pointer;
         padding: 10px;
     }
-    p {
-        /* margin: 15px; */
-    }
     section {
         padding: 15px;
+    }
+    @font-face {
+        font-family: "univers";
+        src: url("./univers57Condensed.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
     }
 `;
