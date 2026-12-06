@@ -15,6 +15,7 @@ import Legende from "../comp/Legende";
 import Rame from "./Rame";
 import React from "react";
 import styled from "styled-components";
+import tempsMetro from "../donnees/tempsMetro.json";
 
 const ListeStations = () => {
   const {
@@ -55,7 +56,20 @@ const ListeStations = () => {
   }
   const stationsOrdonnees =
     dirChoisiC3 === 1 ? stationsC4 : [...stationsC4].reverse();
-  const stationDepart = stationsOrdonnees[0];
+
+  const intervalles = tempsMetro[lignesC1.ligne][dirChoisiC3];
+
+  const indexActuel = stationsOrdonnees.findIndex(
+    (station) => station === sortiesC5,
+  );
+
+  const tempsTransport =
+    indexActuel > 0
+      ? intervalles.slice(0, indexActuel).reduceRight((acc, nombre) => {
+          acc.unshift(nombre + (acc[0] || 0));
+          return acc;
+        }, [])
+      : [];
 
   return (
     <Container>
@@ -66,50 +80,10 @@ const ListeStations = () => {
         </button>
         {montrerLegende && <Legende />}
       </MontreLegende>
-      <button disabled>
-        <Ruban $couleur={lignesC1.hex[0]}>
-          <FontAwesomeIcon icon={faCircle} />
-        </Ruban>
-        <NomStation>
-          <span>{stationDepart} </span>
-          <FontAwesomeIcon icon={faAnglesDown} />
-        </NomStation>
-        <Installations>
-          {possedeAscenseur(stationDepart) && (
-            <img
-              alt="accessible en fauteuil roulant"
-              src={signaletique.fauteuil}
-            />
-          )}
-          {lignesC1.metro1?.includes(stationDepart) && (
-            <img alt="métro 1" src={signaMetro.metro1} />
-          )}
-          {lignesC1.metro2?.includes(stationDepart) && (
-            <img alt="métro 2" src={signaMetro.metro2} />
-          )}
-          {lignesC1.metro4?.includes(stationDepart) && (
-            <img alt="métro 4" src={signaMetro.metro4} />
-          )}
-          {lignesC1.autobusExo?.includes(stationDepart) && (
-            <img alt="terminus métropolitain" src={signaletique.autobusExo} />
-          )}
-          {lignesC1.stationnement?.includes(stationDepart) && (
-            <img
-              alt="stationnement incitatif"
-              src={signaletique.stationnement}
-            />
-          )}
-          {lignesC1.autocar?.includes(stationDepart) && (
-            <img alt="autocar interurbain" src={signaletique.autocar} />
-          )}
-          {lignesC1.viaAmtrak?.includes(stationDepart) && (
-            <img alt="train interurbain" src={signaletique.viaAmtrak} />
-          )}
-        </Installations>
-      </button>
-      {stationsOrdonnees.slice(1).map((arret, index) => (
+      {stationsOrdonnees.map((arret, index) => (
         <React.Fragment key={index}>
           <ProchaineStation
+            disabled={index === 0}
             key={index}
             onClick={() => choisirStation(arret)}
           >
@@ -118,7 +92,11 @@ const ListeStations = () => {
                 icon={faCircle}
                 $couleur={sortiesC5 === arret && "var(--c0)"}
               />
-              <TempsParcours aria-label="nombre de minutes avant destination">10</TempsParcours>
+              {sortiesC5 !== undefined && tempsTransport && (
+                <TempsParcours aria-label="nombre de minutes avant destination">
+                  {tempsTransport[index]}'
+                </TempsParcours>
+              )}
             </Ruban>
             <NomStation
               $poids={
@@ -208,36 +186,16 @@ const ListeStations = () => {
   );
 };
 
+const Instructions = styled.section`
+  font-size: large;
+  font-weight: bold;
+`;
+
 const Container = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
   max-width: 100%;
-  > button {
-    background-color: initial;
-    cursor: pointer;
-    display: flex;
-    padding: 0;
-    &:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
-    &:hover {
-      background-color: var(--c1);
-    }
-    &:first-child span:first-child {
-      border-radius: 50px 50px 0 0;
-    }
-    &:last-child span:first-child {
-      border-radius: 0 0 50px 50px;
-    }
-    img {
-      width: 25px;
-      @media screen and (max-width: 440px) {
-        width: 22px;
-      }
-    }
-  }
 `;
 
 const MontreLegende = styled.div`
@@ -247,10 +205,11 @@ const MontreLegende = styled.div`
   }
 `;
 
-const ProchaineStation = styled.a`
+const ProchaineStation = styled.button`
   background-color: initial;
   cursor: pointer;
   display: flex;
+  font-size: medium;
   padding: 0;
   &:disabled {
     opacity: 0.6;
@@ -259,17 +218,8 @@ const ProchaineStation = styled.a`
   &:hover {
     background-color: var(--c1);
   }
-  &:first-child span:first-child {
-    border-radius: 50px 50px 0 0;
-  }
   &:last-child span:first-child {
     border-radius: 0 0 50px 50px;
-  }
-  img {
-    width: 25px;
-    @media screen and (max-width: 440px) {
-      width: 22px;
-    }
   }
 `;
 
@@ -289,9 +239,19 @@ const Ruban = styled.span`
 
 const CercleStation = styled(FontAwesomeIcon)`
   color: ${({ $couleur }) => $couleur};
-  width: 16px;
+  font-size: 1.4rem;
   @media screen and (max-width: 440px) {
-    width: 12px;
+    font-size: 1rem;
+  }
+`;
+
+const TempsParcours = styled.span`
+  color: var(--c0);
+  font-size: small;
+  font-weight: bold;
+  position: absolute;
+  @media screen and (max-width: 440px) {
+    font-size: x-small;
   }
 `;
 
@@ -315,19 +275,12 @@ const NomStation = styled.span`
 
 const Installations = styled.span`
   align-self: center;
-  padding: 10px 0;
-`;
-
-const TempsParcours = styled.span`
-  color: var(--c0);
-  font-size: small;
-  font-weight: bold;
-  position: absolute;
-`
-
-const Instructions = styled.section`
-  font-size: large;
-  font-weight: bold;
+  img {
+    width: 25px;
+    @media screen and (max-width: 440px) {
+      width: 22px;
+    }
+  }
 `;
 
 export default ListeStations;

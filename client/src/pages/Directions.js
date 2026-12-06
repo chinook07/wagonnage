@@ -39,8 +39,6 @@ const Directions = () => {
     setDebarqueGauche(false);
   };
 
-  console.log(dirChoisiC3);
-
   if (directionsC2[1]) {
     return (
       <Container>

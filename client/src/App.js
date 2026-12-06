@@ -19,10 +19,6 @@ const App = () => {
         <LigneChoisie />
         <Directions />
         <ListeStations />
-        <Element name="laRame">
-          <Rame />
-        </Element>
-        {/* <Rame /> */}
         <APropos />
         <Liens />
       </GrosContenant>

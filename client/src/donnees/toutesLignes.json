@@ -826,7 +826,7 @@
     "autocar": ["Bonaventure", "Berri-UQAM", "Cartier"],
     "navetteFluviale": ["Champ-de-Mars"],
     "stationnement": ["Namur", "Cartier", "De la Concorde", "Montmorency"],
-    "viaAmtrak": ["Bonaventure"]
+    "viaAmtrak": ["Bonaventure", "Sauvé"]
   },
   {
     "sigle": "4",
