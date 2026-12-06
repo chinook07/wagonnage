@@ -855,7 +855,7 @@
         ]
       },
       {
-        "Longueuil–Université-de-Sherbrooke": [[3, 4], null]
+        "Longueuil–U.-de-Sherbrooke": [[3, 4], null]
       }
     ],
     "couleur": "jaune",
@@ -871,10 +871,10 @@
     ],
     "metro1": ["Berri-UQAM"],
     "metro2": ["Berri-UQAM"],
-    "autobusExo": ["Longueuil–Université-de-Sherbrooke"],
-    "autocar": ["Berri-UQAM", "Longueuil–Université-de-Sherbrooke"],
+    "autobusExo": ["Longueuil–U.-de-Sherbrooke"],
+    "autocar": ["Berri-UQAM", "Longueuil–U.-de-Sherbrooke"],
     "navetteFluviale": ["Jean-Drapeau"],
-    "stationnement": ["Longueuil–Université-de-Sherbrooke"]
+    "stationnement": ["Longueuil–U.-de-Sherbrooke"]
   },
   {
     "sigle": "5",

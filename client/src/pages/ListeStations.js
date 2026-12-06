@@ -31,19 +31,11 @@ const ListeStations = () => {
 
   useEffect(() => {
     if (dirChoisiC3 === undefined || !lignesC1) return;
-    const arrayStations = lignesC1.stations.map(
-      (station) => Object.keys(station)[0],
-    );
-    setStations(arrayStations);
+    setStations(lignesC1.stations.map((station) => Object.keys(station)[0]));
   }, [dirChoisiC3, lignesC1, setStations]);
 
-  const toggleLegende = () => {
-    montrerLegende ? setMontrerLegende(false) : setMontrerLegende(true);
-  };
+  const toggleLegende = () => setMontrerLegende((prev) => !prev);
 
-  const choisirStation = (arret) => {
-    setSorties(arret);
-  };
   const possedeAscenseur = (arret) =>
     lignesC1.ascenseur.some((element) => Object.hasOwn(element, arret));
   if (stationsC4 === undefined) {
@@ -84,26 +76,21 @@ const ListeStations = () => {
         <React.Fragment key={index}>
           <ProchaineStation
             disabled={index === 0}
-            key={index}
-            onClick={() => choisirStation(arret)}
+            onClick={() => setSorties(arret)}
           >
             <Ruban $couleur={lignesC1.hex[0]}>
               <CercleStation
                 icon={faCircle}
                 $couleur={sortiesC5 === arret && "var(--c0)"}
               />
-              {sortiesC5 !== undefined && tempsTransport && (
+              {sortiesC5 !== undefined && index < tempsTransport.length && (
                 <TempsParcours aria-label="nombre de minutes avant destination">
                   {tempsTransport[index]}'
                 </TempsParcours>
               )}
             </Ruban>
             <NomStation
-              $poids={
-                index === stationsOrdonnees.slice(1).length - 1
-                  ? "bold"
-                  : "normal"
-              }
+              $poids={index === stationsOrdonnees.length - 1 ? "bold" : "normal"}
             >
               {arret}
             </NomStation>
@@ -232,7 +219,7 @@ const Ruban = styled.span`
   color: var(--c2);
   justify-content: center;
   width: 30px;
-  @media screen and (max-width: 440px) {
+  @media screen and (max-width: 410px) {
     width: 20px;
   }
 `;
@@ -240,7 +227,7 @@ const Ruban = styled.span`
 const CercleStation = styled(FontAwesomeIcon)`
   color: ${({ $couleur }) => $couleur};
   font-size: 1.4rem;
-  @media screen and (max-width: 440px) {
+  @media screen and (max-width: 410px) {
     font-size: 1rem;
   }
 `;
@@ -250,7 +237,7 @@ const TempsParcours = styled.span`
   font-size: small;
   font-weight: bold;
   position: absolute;
-  @media screen and (max-width: 440px) {
+  @media screen and (max-width: 410px) {
     font-size: x-small;
   }
 `;
@@ -262,11 +249,10 @@ const NomStation = styled.span`
   color: var(--c2);
   font-weight: ${({ $poids }) => $poids};
   padding: 10px;
-  /* transform: ; */
   svg {
     margin-left: 5px;
   }
-  @media screen and (max-width: 420px) {
+  @media screen and (max-width: 410px) {
     font-size: small;
   }
 `;
@@ -277,7 +263,7 @@ const Installations = styled.span`
   align-self: center;
   img {
     width: 25px;
-    @media screen and (max-width: 440px) {
+    @media screen and (max-width: 410px) {
       width: 22px;
     }
   }

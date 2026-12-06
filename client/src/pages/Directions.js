@@ -100,6 +100,8 @@ const BoutonDir = styled.button`
   gap: 5px;
   opacity: ${({ $opaque }) => $opaque};
   padding: 8px;
+  width: 48%;
+  max-width: 200px;
   &:hover {
     opacity: 0.8;
   }
@@ -108,18 +110,20 @@ const BoutonDir = styled.button`
   }
 `;
 
-const TexteDir = styled.div`
-  font-family: "univers", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  span:first-child {
-    font-size: x-small;
-  }
-`;
-
 const CercleColore = styled(FontAwesomeIcon)`
   color: ${({ couleur }) => couleur};
+  min-width: 10%;
+`;
+
+const TexteDir = styled.div`
+  align-items: flex-start;
+  display: flex;
+  font-family: "univers", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  flex-direction: column;
+  text-align: left;
+  span:last-child {
+    font-size: medium;
+  }
 `;
 
 const Instructions = styled.section`

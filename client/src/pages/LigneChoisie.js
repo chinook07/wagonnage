@@ -54,6 +54,9 @@ const Container = styled.section`
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
+  @media screen and (max-width: 360px) {
+    gap: 5px;
+  }
 `;
 
 const BoutonLigne = styled.img`
