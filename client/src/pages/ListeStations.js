@@ -11,6 +11,7 @@ import * as signaletique from "../images/indexImages";
 import * as signaMetro from "../images/metro/indexImages";
 import * as signaRem from "../images/rem/indexImages";
 import * as signaTrains from "../images/trainExo/indexImages";
+import installationsStations from "../donnees/installationsStations.json";
 import Legende from "../comp/Legende";
 import Rame from "./Rame";
 import React from "react";
@@ -63,6 +64,13 @@ const ListeStations = () => {
         }, [])
       : [];
 
+  const imagesPicto = {
+    metro: signaMetro,
+    rem: signaRem,
+    trainExo: signaTrains,
+    signaletique: signaletique,
+  };
+
   return (
     <Container>
       <MontreLegende>
@@ -90,7 +98,9 @@ const ListeStations = () => {
               )}
             </Ruban>
             <NomStation
-              $poids={index === stationsOrdonnees.length - 1 ? "bold" : "normal"}
+              $poids={
+                index === stationsOrdonnees.length - 1 ? "bold" : "normal"
+              }
             >
               {arret}
             </NomStation>
@@ -101,68 +111,10 @@ const ListeStations = () => {
                   src={signaletique.fauteuil}
                 />
               )}
-              {lignesC1.metro1?.includes(arret) && (
-                <img alt="métro 1" src={signaMetro.metro1} />
-              )}
-              {lignesC1.metro2?.includes(arret) && (
-                <img alt="métro 2" src={signaMetro.metro2} />
-              )}
-              {lignesC1.metro4?.includes(arret) && (
-                <img alt="métro 4" src={signaMetro.metro4} />
-              )}
-              {lignesC1.metro5?.includes(arret) && (
-                <img alt="métro 5" src={signaMetro.metro5} />
-              )}
-              {lignesC1.remA1?.includes(arret) && (
-                <img alt="métro 1" src={signaRem.remA1} />
-              )}
-              {lignesC1.remA3?.includes(arret) && (
-                <img alt="métro 2" src={signaRem.remA3} />
-              )}
-              {lignesC1.remA4?.includes(arret) && (
-                <img alt="métro 4" src={signaRem.remA4} />
-              )}
-              {lignesC1.train11?.includes(arret) && (
-                <img alt="train exo 11" src={signaTrains.train11} />
-              )}
-              {lignesC1.train12?.includes(arret) && (
-                <img alt="train exo 12" src={signaTrains.train12} />
-              )}
-              {lignesC1.train13?.includes(arret) && (
-                <img alt="train exo 13" src={signaTrains.train13} />
-              )}
-              {lignesC1.train14?.includes(arret) && (
-                <img alt="train exo 14" src={signaTrains.train14} />
-              )}
-              {lignesC1.train15?.includes(arret) && (
-                <img alt="train exo 15" src={signaTrains.train15} />
-              )}
-              {lignesC1.srb?.includes(arret) && (
-                <img alt="srb" src={signaletique.srb} />
-              )}
-              {lignesC1.autobusExo?.includes(arret) && (
-                <img
-                  alt="terminus métropolitain"
-                  src={signaletique.autobusExo}
-                />
-              )}
-              {lignesC1.navetteFluviale?.includes(arret) && (
-                <img
-                  alt="navette fluviale"
-                  src={signaletique.navetteFluviale}
-                />
-              )}
-              {lignesC1.stationnement?.includes(arret) && (
-                <img
-                  alt="stationnement incitatif"
-                  src={signaletique.stationnement}
-                />
-              )}
-              {lignesC1.autocar?.includes(arret) && (
-                <img alt="autocar interurbain" src={signaletique.autocar} />
-              )}
-              {lignesC1.viaAmtrak?.includes(arret) && (
-                <img alt="train interurbain" src={signaletique.viaAmtrak} />
+              {installationsStations.map(({ propriete, image, alt, dossier }) =>
+                lignesC1[propriete]?.includes(arret) ? (
+                  <img key={propriete} alt={alt} src={imagesPicto[dossier][image]} />
+                ) : null,
               )}
             </Installations>
           </ProchaineStation>
@@ -219,7 +171,7 @@ const Ruban = styled.span`
   color: var(--c2);
   justify-content: center;
   width: 30px;
-  @media screen and (max-width: 410px) {
+  @media screen and (max-width: 395px) {
     width: 20px;
   }
 `;
@@ -227,7 +179,7 @@ const Ruban = styled.span`
 const CercleStation = styled(FontAwesomeIcon)`
   color: ${({ $couleur }) => $couleur};
   font-size: 1.4rem;
-  @media screen and (max-width: 410px) {
+  @media screen and (max-width: 395px) {
     font-size: 1rem;
   }
 `;
@@ -237,7 +189,7 @@ const TempsParcours = styled.span`
   font-size: small;
   font-weight: bold;
   position: absolute;
-  @media screen and (max-width: 410px) {
+  @media screen and (max-width: 395px) {
     font-size: x-small;
   }
 `;
@@ -252,7 +204,7 @@ const NomStation = styled.span`
   svg {
     margin-left: 5px;
   }
-  @media screen and (max-width: 410px) {
+  @media screen and (max-width: 395px) {
     font-size: small;
   }
 `;
@@ -263,7 +215,7 @@ const Installations = styled.span`
   align-self: center;
   img {
     width: 25px;
-    @media screen and (max-width: 410px) {
+    @media screen and (max-width: 395px) {
       width: 22px;
     }
   }

@@ -33,16 +33,20 @@ const LigneChoisie = () => {
         const estRem = ligne.rame === "rem";
         return (
           <BoutonLigne
-            alt={"ligne " + ligne.ligne}
+            aria-label={`Choisir la ligne ${ligne.ligne}`}
             key={index}
             onClick={() => choisirLigne(ligne)}
             $opaque={!lignesC1 || ligne.sigle === lignesC1.sigle ? 1 : 0.5}
-            src={
-              estRem
-                ? pictosRem[`rem${ligne.sigle.slice(3)}`]
-                : pictosMetro[`metro${ligne.sigle}`]
-            }
-          ></BoutonLigne>
+          >
+            <img
+              alt=""
+              src={
+                estRem
+                  ? pictosRem[`rem${ligne.sigle.slice(3)}`]
+                  : pictosMetro[`metro${ligne.sigle}`]
+              }
+            />
+          </BoutonLigne>
         );
       })}
     </Container>
@@ -59,10 +63,16 @@ const Container = styled.section`
   }
 `;
 
-const BoutonLigne = styled.img`
+const BoutonLigne = styled.button`
+  background: none;
   cursor: pointer;
   opacity: ${({ $opaque }) => $opaque};
+  padding: 0;
   width: 50px;
+  img {
+    display: block;
+    width: 100%;
+  }
   &:hover {
     opacity: 0.8;
   }

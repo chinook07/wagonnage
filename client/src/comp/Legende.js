@@ -2,82 +2,65 @@ import * as signaletique from "../images/indexImages";
 import * as signaMetro from "../images/metro/indexImages";
 import * as signaRem from "../images/rem/indexImages";
 import * as signaTrains from "../images/trainExo/indexImages";
+import installationsStations from "../donnees/installationsStations.json";
 import styled from "styled-components";
 
 const Legende = () => {
   console.log(signaMetro);
 
+  const imagesPicto = {
+    metro: signaMetro,
+    rem: signaRem,
+    trainExo: signaTrains,
+    signaletique,
+  };
+
+  const groupes = [
+    { dossier: "metro", titre: "Correspondance métro" },
+    { dossier: "rem", titre: "Correspondance REM" },
+    { dossier: "trainExo", titre: "Correspondance train de banlieue" },
+  ];
+
+  const titres = {
+    srb: "SRB",
+    autobusExo: "Terminus métropolitain",
+    navetteFluviale: "Navette fluviale",
+    stationnement: "Stationnement incitatif",
+    autocar: "Autocar interurbain",
+    viaAmtrak: "Train interurbain",
+  };
+
   return (
-    <Container>
+    <Container aria-hidden="true">
       <LigneLegende>
         <div>
           <img src={signaletique.fauteuil} />
         </div>
         <p>Accessible par ascenseur</p>
       </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaMetro.metro1} />
-          <img src={signaMetro.metro2} />
-          <img src={signaMetro.metro4} />
-          <img src={signaMetro.metro5} />
-        </div>
-        <p>Correspondance métro</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaRem.remA1} />
-          <img src={signaRem.remA3} />
-          <img src={signaRem.remA4} />
-        </div>
-        <p>Correspondance REM</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaTrains.train11} />
-          <img src={signaTrains.train12} />
-          <img src={signaTrains.train13} />
-          <img src={signaTrains.train14} />
-          <img src={signaTrains.train15} />
-        </div>
-        <p>Correspondance train de banlieue</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.srb} />
-        </div>
-        <p>SRB</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.autobusExo} />
-        </div>
-        <p>Terminus métropolitain</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.navetteFluviale} />
-        </div>
-        <p>Navette fluviale</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.stationnement} />
-        </div>
-        <p>Stationnement incitatif</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.autocar} />
-        </div>
-        <p>Autocar interurbain</p>
-      </LigneLegende>
-      <LigneLegende>
-        <div>
-          <img src={signaletique.viaAmtrak} />
-        </div>
-        <p>Train interurbain</p>
-      </LigneLegende>
+      {groupes.map(({ dossier, titre }) => (
+        <LigneLegende key={dossier}>
+          <div>
+            {installationsStations
+              .filter((item) => item.dossier === dossier)
+              .map(({ propriete, image }) => (
+                <img key={propriete} src={imagesPicto[dossier][image]} alt="" />
+              ))}
+          </div>
+          <p>{titre}</p>
+        </LigneLegende>
+      ))}
+
+      {installationsStations
+        .filter((item) => item.dossier === "signaletique")
+        .map(({ propriete, image, dossier }) => (
+          <LigneLegende key={propriete}>
+            <div>
+              <img src={imagesPicto[dossier][image]} alt="" />
+            </div>
+            <p>{titres[propriete]}</p>
+          </LigneLegende>
+        ))}
     </Container>
   );
 };
@@ -92,6 +75,9 @@ const LigneLegende = styled.div`
   align-items: center;
   display: flex;
   height: min-content;
+  div {
+    display: flex;
+  }
   img {
     width: 25px;
   }

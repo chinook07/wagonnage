@@ -1,0 +1,98 @@
+[
+  {
+    "propriete": "metro1",
+    "image": "metro1",
+    "alt": "métro 1",
+    "dossier": "metro"
+  },
+  {
+    "propriete": "metro2",
+    "image": "metro2",
+    "alt": "métro 2",
+    "dossier": "metro"
+  },
+  {
+    "propriete": "metro4",
+    "image": "metro4",
+    "alt": "métro 4",
+    "dossier": "metro"
+  },
+  {
+    "propriete": "metro5",
+    "image": "metro5",
+    "alt": "métro 5",
+    "dossier": "metro"
+  },
+
+  { "propriete": "remA1", "image": "remA1", "alt": "REM A1", "dossier": "rem" },
+  { "propriete": "remA3", "image": "remA3", "alt": "REM A3", "dossier": "rem" },
+  { "propriete": "remA4", "image": "remA4", "alt": "REM A4", "dossier": "rem" },
+
+  {
+    "propriete": "train11",
+    "image": "train11",
+    "alt": "train exo 11",
+    "dossier": "trainExo"
+  },
+  {
+    "propriete": "train12",
+    "image": "train12",
+    "alt": "train exo 12",
+    "dossier": "trainExo"
+  },
+  {
+    "propriete": "train13",
+    "image": "train13",
+    "alt": "train exo 13",
+    "dossier": "trainExo"
+  },
+  {
+    "propriete": "train14",
+    "image": "train14",
+    "alt": "train exo 14",
+    "dossier": "trainExo"
+  },
+  {
+    "propriete": "train15",
+    "image": "train15",
+    "alt": "train exo 15",
+    "dossier": "trainExo"
+  },
+
+  {
+    "propriete": "srb",
+    "image": "srb",
+    "alt": "service rapide par bus",
+    "dossier": "signaletique"
+  },
+  {
+    "propriete": "autobusExo",
+    "image": "autobusExo",
+    "alt": "terminus métropolitain",
+    "dossier": "signaletique"
+  },
+  {
+    "propriete": "navetteFluviale",
+    "image": "navetteFluviale",
+    "alt": "navette fluviale",
+    "dossier": "signaletique"
+  },
+  {
+    "propriete": "stationnement",
+    "image": "stationnement",
+    "alt": "stationnement incitatif",
+    "dossier": "signaletique"
+  },
+  {
+    "propriete": "autocar",
+    "image": "autocar",
+    "alt": "autocar interurbain",
+    "dossier": "signaletique"
+  },
+  {
+    "propriete": "viaAmtrak",
+    "image": "viaAmtrak",
+    "alt": "train interurbain",
+    "dossier": "signaletique"
+  }
+]

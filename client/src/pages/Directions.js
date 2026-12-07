@@ -1,7 +1,5 @@
 import { Contexte } from "../Contexte";
 import {
-  faCaretLeft,
-  faCaretRight,
   faCircle,
   faCircleArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
@@ -25,10 +23,9 @@ const Directions = () => {
 
   useEffect(() => {
     if (!lignesC1) return;
-    const ligneTrouvee = toutesLignes.find(
-      (ligne) => ligne.sigle === lignesC1.sigle,
+    setDirections(
+      toutesLignes.find((ligne) => ligne.sigle === lignesC1.sigle)?.terminus,
     );
-    setDirections(ligneTrouvee?.terminus);
   }, [lignesC1, setDirections]);
 
   const choisirLaDir = (gir) => {
@@ -39,33 +36,7 @@ const Directions = () => {
     setDebarqueGauche(false);
   };
 
-  if (directionsC2[1]) {
-    return (
-      <Container>
-        {directionsC2.map((term, index) => (
-          <BoutonDir
-            key={index}
-            onClick={() => choisirLaDir(index)}
-            $opaque={
-              dirChoisiC3 === undefined || index === dirChoisiC3 ? 1 : 0.5
-            }
-          >
-            <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
-            {/* {index === 0 && (
-              <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
-            )} */}
-            <TexteDir>
-              <span>Direction</span>
-              <span>{term}</span>
-            </TexteDir>
-            {/* {index === 1 && (
-              <CercleColore couleur={lignesC1.hex[0]} icon={faCircle} />
-            )} */}
-          </BoutonDir>
-        ))}
-      </Container>
-    );
-  } else {
+  if (!directionsC2?.[1]) {
     return (
       <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
@@ -73,6 +44,24 @@ const Directions = () => {
       </Instructions>
     );
   }
+
+  return (
+    <Container>
+      {directionsC2.map((term, index) => (
+        <BoutonDir
+          key={index}
+          onClick={() => choisirLaDir(index)}
+          $opaque={dirChoisiC3 === undefined || index === dirChoisiC3 ? 1 : 0.5}
+        >
+          <CercleColore $couleur={lignesC1.hex[0]} icon={faCircle} />
+          <TexteDir>
+            <span>Direction</span>
+            <span>{term}</span>
+          </TexteDir>
+        </BoutonDir>
+      ))}
+    </Container>
+  );
 };
 
 const Container = styled.section`
@@ -80,13 +69,6 @@ const Container = styled.section`
   display: flex;
   gap: 10px;
   justify-content: center;
-  p {
-    align-items: center;
-    color: var(--c0);
-    display: flex;
-    order: 1;
-    margin: 15px 0;
-  }
   @media screen and (max-width: 400px) {
     gap: 4px;
   }
@@ -111,7 +93,7 @@ const BoutonDir = styled.button`
 `;
 
 const CercleColore = styled(FontAwesomeIcon)`
-  color: ${({ couleur }) => couleur};
+  color: ${({ $couleur }) => $couleur};
   min-width: 10%;
 `;
 
