@@ -3,7 +3,7 @@ import { createContext, useState } from "react";
 export const Contexte = createContext();
 
 const ContexteProvider = ({ children }) => {
-  const [lignesC1, setLignes] = useState();
+  const [lignesC1, setLignes] = useState(undefined);
   const [directionsC2, setDirections] = useState([]);
   const [dirChoisiC3, setDirChoisi] = useState(undefined);
   const [stationsC4, setStations] = useState(undefined);

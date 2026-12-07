@@ -15,6 +15,13 @@ import plansQuartier from "../donnees/plansQuartier.json";
 import React from "react";
 import styled from "styled-components";
 
+const couleurCercle = [
+  { ligne: "1", couleur: "u1" },
+  { ligne: "2", couleur: "u2" },
+  { ligne: "4", couleur: "u4" },
+  { ligne: "5", couleur: "u5" },
+];
+
 const Rame = () => {
   const {
     lignesC1,
@@ -37,9 +44,9 @@ const Rame = () => {
     );
     if (!station) return;
 
-    let donneesPourC6 = station[sortiesC5][vraiDirection];
+    const donneesPourC6 = station[sortiesC5][vraiDirection];
     setPortes(Array.isArray(donneesPourC6) ? donneesPourC6 : [donneesPourC6]);
-    let porteDelAsc = lignesC1.ascenseur.find((station) =>
+    const porteDelAsc = lignesC1.ascenseur.find((station) =>
       Object.hasOwn(station, sortiesC5),
     );
     setPorteAsc(porteDelAsc?.[sortiesC5]?.[vraiDirection]);
@@ -75,13 +82,6 @@ const Rame = () => {
       typeof porte === "number" ? porte === num : porte.voiture === num,
     );
 
-  const couleurCercle = [
-    { ligne: "1", couleur: "u1" },
-    { ligne: "2", couleur: "u2" },
-    { ligne: "4", couleur: "u4" },
-    { ligne: "5", couleur: "u5" },
-  ];
-
   const urlPageMetro = pagesMetro.find(
     (station) => station.station === sortiesC5,
   );
@@ -93,7 +93,7 @@ const Rame = () => {
 
   return (
     <Container>
-      <table>
+      <table aria-hidden="true">
         <thead>
           <tr>
             {numerosVoitures.map((num) => (
@@ -124,9 +124,8 @@ const Rame = () => {
             {portesC6.length > 1 ? (
               portesC6.map((porte, index) => (
                 <React.Fragment key={index}>
-                  {portesC6.length === 2 && index !== 0 && <span> et </span>}
-                  {portesC6.length > 2 && index !== 0 && <span>, </span>}
-                  <span key={index}>{porte}</span>
+                  {index > 0 && (portesC6.length === 2 ? " et " : ", ")}
+                  <span>{porte}</span>
                 </React.Fragment>
               ))
             ) : (

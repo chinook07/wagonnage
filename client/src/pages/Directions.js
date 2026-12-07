@@ -36,7 +36,7 @@ const Directions = () => {
     setDebarqueGauche(false);
   };
 
-  if (!directionsC2?.[1]) {
+  if (!lignesC1 || !directionsC2?.[1]) {
     return (
       <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
