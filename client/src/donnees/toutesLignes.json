@@ -199,6 +199,14 @@
               "voiture": 3
             },
             {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 4
+            },
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 5
+            },
+            {
               "sortie": "De Bleury",
               "voiture": 9
             }
@@ -207,6 +215,14 @@
             {
               "sortie": "De Bleury",
               "voiture": 1
+            },
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 5
+            },
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 6
             },
             {
               "sortie": "Jeanne-Mance et Président-Kennedy",
@@ -224,9 +240,14 @@
       {
         "Berri-UQAM": [
           [
-            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 1 },
-            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 2 },
-            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 3 },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 1
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 2
+            },
             {
               "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
               "voiture": 4
@@ -235,7 +256,10 @@
               "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
               "voiture": 5
             },
-            { "sortie": "Ligne 4 – jaune", "voiture": 8 }
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu), Ligne 4 – jaune et sorties extérieures",
+              "voiture": 8
+            }
           ],
           [
             { "sortie": "Ligne 4 – jaune", "voiture": 1 },
@@ -243,8 +267,15 @@
               "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
               "voiture": 3
             },
-            { "sortie": "Sorties extérieures", "voiture": 5 },
-            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 8 }
+            { "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 5 },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 8
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 9
+            }
           ]
         ]
       },
@@ -306,10 +337,7 @@
         "Honoré-Beaugrand": [4, null]
       }
     ],
-    "couleur": "verte",
-    "contraste": true,
-    "hex": ["#008E4F", "#C8C2CC"],
-    "rame": "azur",
+    "hex": "#008E4F",
     "voitures": 9,
     "mauvaisSens": [
       ["De l'Église", "Charlevoix", "Lionel-Groulx"],
@@ -350,6 +378,7 @@
         "Honoré-Beaugrand": [3, null]
       }
     ],
+    "pasDePoussette": [{ "Place-des-Arts": [3, 7] }],
     "escRoulants": [
       {
         "Peel": [
@@ -370,15 +399,17 @@
         ]
       }
     ],
-    "metro2": ["Lionel-Groulx", "Berri-UQAM"],
-    "metro4": ["Berri-UQAM"],
-    "remA1": ["McGill"],
-    "remA3": ["McGill"],
-    "remA4": ["McGill"],
-    "autobusExo": ["Angrignon", "Radisson"],
-    "autocar": ["Berri-UQAM"],
-    "srb": ["Pie-IX"],
-    "stationnement": ["Angrignon", "Radisson"]
+    "installations": {
+      "metro2": ["Lionel-Groulx", "Berri-UQAM"],
+      "metro4": ["Berri-UQAM"],
+      "remA1": ["McGill"],
+      "remA3": ["McGill"],
+      "remA4": ["McGill"],
+      "autobusExo": ["Angrignon", "Radisson"],
+      "autocar": ["Berri-UQAM"],
+      "srb": ["Pie-IX"],
+      "stationnement": ["Angrignon", "Radisson"]
+    }
   },
   {
     "sigle": "2",
@@ -600,7 +631,7 @@
       {
         "Place-d'Armes": [
           [5, 6, 7],
-          [2, 3, 4, 5]
+          [3, 4, 5]
         ]
       },
       {
@@ -731,7 +762,7 @@
         ]
       },
       {
-        "Henri-Bourassa": [3, 6]
+        "Henri-Bourassa": [3, [6, 8]]
       },
       {
         "Cartier": [
@@ -746,10 +777,7 @@
         "Montmorency": [6, null]
       }
     ],
-    "couleur": "orange",
-    "contraste": false,
-    "hex": ["#EF8122", "#C8C2CC"],
-    "rame": "azur",
+    "hex": "#EF8122",
     "voitures": 9,
     "mauvaisSens": [["Lionel-Groulx", "Henri-Bourassa"], ["Snowdon"]],
     "ascenseur": [
@@ -793,7 +821,7 @@
         "Jean-Talon": [9, 1]
       },
       {
-        "Henri-Bourassa": [3, 6]
+        "Henri-Bourassa": [3, 8]
       },
       {
         "Cartier": [2, 8]
@@ -805,28 +833,30 @@
         "Montmorency": [6, null]
       }
     ],
-    "metro1": ["Lionel-Groulx", "Berri-UQAM"],
-    "metro4": ["Berri-UQAM"],
-    "metro5": ["Snowdon", "Jean-Talon"],
-    "remA1": ["Bonaventure"],
-    "remA3": ["Bonaventure"],
-    "remA4": ["Bonaventure"],
-    "train11": ["Vendôme", "Lucien-L'Allier"],
-    "train12": ["Vendôme", "Lucien-L'Allier", "De la Concorde"],
-    "train13": ["Bonaventure"],
-    "train14": ["Vendôme", "Lucien-L'Allier"],
-    "train15": ["Sauvé"],
-    "autobusExo": [
-      "Côte-Vertu",
-      "Bonaventure",
-      "Henri-Bourassa",
-      "Cartier",
-      "Montmorency"
-    ],
-    "autocar": ["Bonaventure", "Berri-UQAM", "Cartier"],
-    "navetteFluviale": ["Champ-de-Mars"],
-    "stationnement": ["Namur", "Cartier", "De la Concorde", "Montmorency"],
-    "viaAmtrak": ["Bonaventure", "Sauvé"]
+    "installations": {
+      "metro1": ["Lionel-Groulx", "Berri-UQAM"],
+      "metro4": ["Berri-UQAM"],
+      "metro5": ["Snowdon", "Jean-Talon"],
+      "remA1": ["Bonaventure"],
+      "remA3": ["Bonaventure"],
+      "remA4": ["Bonaventure"],
+      "train11": ["Vendôme", "Lucien-L'Allier"],
+      "train12": ["Vendôme", "Lucien-L'Allier", "De la Concorde"],
+      "train13": ["Bonaventure"],
+      "train14": ["Vendôme", "Lucien-L'Allier"],
+      "train15": ["Sauvé"],
+      "autobusExo": [
+        "Côte-Vertu",
+        "Bonaventure",
+        "Henri-Bourassa",
+        "Cartier",
+        "Montmorency"
+      ],
+      "autocar": ["Bonaventure", "Berri-UQAM", "Cartier"],
+      "navetteFluviale": ["Champ-de-Mars"],
+      "stationnement": ["Namur", "Cartier", "De la Concorde", "Montmorency"],
+      "viaAmtrak": ["Bonaventure", "Sauvé"]
+    }
   },
   {
     "sigle": "4",
@@ -858,10 +888,7 @@
         "Longueuil–U.-de-Sherbrooke": [[3, 4], null]
       }
     ],
-    "couleur": "jaune",
-    "contraste": false,
-    "hex": ["#FFE300", "#7EA4BB"],
-    "rame": "mr73",
+    "hex": "#FFE300",
     "voitures": 9,
     "mauvaisSens": [[], []],
     "ascenseur": [
@@ -869,12 +896,14 @@
         "Jean-Drapeau": [5, 5]
       }
     ],
-    "metro1": ["Berri-UQAM"],
-    "metro2": ["Berri-UQAM"],
-    "autobusExo": ["Longueuil–U.-de-Sherbrooke"],
-    "autocar": ["Berri-UQAM", "Longueuil–U.-de-Sherbrooke"],
-    "navetteFluviale": ["Jean-Drapeau"],
-    "stationnement": ["Longueuil–U.-de-Sherbrooke"]
+    "installations": {
+      "metro1": ["Berri-UQAM"],
+      "metro2": ["Berri-UQAM"],
+      "autobusExo": ["Longueuil–U.-de-Sherbrooke"],
+      "autocar": ["Berri-UQAM", "Longueuil–U.-de-Sherbrooke"],
+      "navetteFluviale": ["Jean-Drapeau"],
+      "stationnement": ["Longueuil–U.-de-Sherbrooke"]
+    }
   },
   {
     "sigle": "5",
@@ -882,7 +911,14 @@
     "terminus": ["Snowdon", "St-Michel"],
     "stations": [
       {
-        "Snowdon": [null, 1]
+        "Snowdon": [
+          null,
+          [
+            { "sortie": "Ligne 2 – orange et sortie extérieure", "voiture": 1 },
+            { "sortie": "Ligne 2 – orange", "voiture": 3 },
+            { "sortie": "Ligne 2 – orange", "voiture": 5 }
+          ]
+        ]
       },
       {
         "Côte-des-Neiges": [2, 5]
@@ -984,10 +1020,7 @@
         "Saint-Michel": [[2, 3], null]
       }
     ],
-    "couleur": "bleue",
-    "contraste": true,
-    "hex": ["#0083C9", "#7EA4BB"],
-    "rame": "mr73",
+    "hex": "#0083C9",
     "voitures": 6,
     "mauvaisSens": [[], ["Jean-Talon"]],
     "ascenseur": [
@@ -1007,11 +1040,13 @@
         "D'Iberville": [1, 6]
       }
     ],
-    "metro2": ["Snowdon", "Jean-Talon"],
-    "remA1": ["Édouard-Montpetit"],
-    "remA3": ["Édouard-Montpetit"],
-    "remA4": ["Édouard-Montpetit"],
-    "train12": ["Parc"]
+    "installations": {
+      "metro2": ["Snowdon", "Jean-Talon"],
+      "remA1": ["Édouard-Montpetit"],
+      "remA3": ["Édouard-Montpetit"],
+      "remA4": ["Édouard-Montpetit"],
+      "train12": ["Parc"]
+    }
   },
   {
     "sigle": "A1-A3",
@@ -1121,10 +1156,7 @@
         "Brossard": [1, null]
       }
     ],
-    "couleur": "lime",
-    "contraste": false,
-    "hex": ["#85BE00", "#85BE00"],
-    "rame": "rem",
+    "hex": "#85BE00",
     "voitures": 4,
     "mauvaisSens": [
       ["Anse-à-l'Orme", "Gare Centrale", "Panama", "Du Quartier"],
@@ -1183,24 +1215,26 @@
         "Brossard": [1, null]
       }
     ],
-    "metro1": ["McGill"],
-    "metro2": ["Gare Centrale"],
-    "metro5": ["Édouard-Montpetit"],
-    "remA4": ["Bois-Franc"],
-    "train13": ["Gare Centrale"],
-    "train15": ["Côte-de-Liesse"],
-    "autobusExo": ["Anse-à-l'Orme", "Gare Centrale", "Panama", "Brossard"],
-    "autocar": ["Gare Centrale", "Brossard"],
-    "stationnement": [
-      "Anse-à-l'Orme",
-      "Fairview–Pointe-Claire",
-      "Des Sources",
-      "Bois-Franc",
-      "Du Ruisseau",
-      "Panama",
-      "Brossard"
-    ],
-    "viaAmtrak": ["Gare Centrale"]
+    "installations": {
+      "metro1": ["McGill"],
+      "metro2": ["Gare Centrale"],
+      "metro5": ["Édouard-Montpetit"],
+      "remA4": ["Bois-Franc"],
+      "train13": ["Gare Centrale"],
+      "train15": ["Côte-de-Liesse"],
+      "autobusExo": ["Anse-à-l'Orme", "Gare Centrale", "Panama", "Brossard"],
+      "autocar": ["Gare Centrale", "Brossard"],
+      "stationnement": [
+        "Anse-à-l'Orme",
+        "Fairview–Pointe-Claire",
+        "Des Sources",
+        "Bois-Franc",
+        "Du Ruisseau",
+        "Panama",
+        "Brossard"
+      ],
+      "viaAmtrak": ["Gare Centrale"]
+    }
   },
   {
     "sigle": "A1-A4",
@@ -1313,10 +1347,7 @@
         "Brossard": [1, null]
       }
     ],
-    "couleur": "lime",
-    "contraste": false,
-    "hex": ["#85BE00", "#85BE00"],
-    "rame": "rem",
+    "hex": "#85BE00",
     "voitures": 4,
     "mauvaisSens": [
       ["Ile-Bigras", "Gare Centrale", "Panama", "Du Quartier"],
@@ -1381,26 +1412,28 @@
         "Brossard": [1, null]
       }
     ],
-    "metro1": ["McGill"],
-    "metro2": ["Gare Centrale"],
-    "metro5": ["Édouard-Montpetit"],
-    "remA3": ["Bois-Franc"],
-    "train13": ["Gare Centrale"],
-    "train15": ["Côte-de-Liesse"],
-    "autobusExo": ["Deux-Montagnes", "Gare Centrale", "Panama", "Brossard"],
-    "autocar": ["Gare Centrale", "Brossard"],
-    "stationnement": [
-      "Deux-Montagnes",
-      "Grand-Moulin",
-      "Sainte-Dorothée",
-      "Ile-Bigras",
-      "Pierrefonds-Roxboro",
-      "Sunnybrooke",
-      "Bois-Franc",
-      "Du Ruisseau",
-      "Panama",
-      "Brossard"
-    ],
-    "viaAmtrak": ["Gare Centrale"]
+    "installations": {
+      "metro1": ["McGill"],
+      "metro2": ["Gare Centrale"],
+      "metro5": ["Édouard-Montpetit"],
+      "remA3": ["Bois-Franc"],
+      "train13": ["Gare Centrale"],
+      "train15": ["Côte-de-Liesse"],
+      "autobusExo": ["Deux-Montagnes", "Gare Centrale", "Panama", "Brossard"],
+      "autocar": ["Gare Centrale", "Brossard"],
+      "stationnement": [
+        "Deux-Montagnes",
+        "Grand-Moulin",
+        "Sainte-Dorothée",
+        "Ile-Bigras",
+        "Pierrefonds-Roxboro",
+        "Sunnybrooke",
+        "Bois-Franc",
+        "Du Ruisseau",
+        "Panama",
+        "Brossard"
+      ],
+      "viaAmtrak": ["Gare Centrale"]
+    }
   }
 ]

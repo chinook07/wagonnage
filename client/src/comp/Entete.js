@@ -3,6 +3,7 @@ import { useContext } from "react";
 import styled from "styled-components";
 
 const Entete = () => {
+  
   const {
     setLignes,
     setDirChoisi,

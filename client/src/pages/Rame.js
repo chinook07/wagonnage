@@ -5,6 +5,7 @@ import {
   faCircle,
   faCircleArrowRight,
   faElevator,
+  faStairs,
   faUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -25,6 +26,7 @@ const couleurCercle = [
 const Rame = () => {
   const {
     lignesC1,
+    setDirChoisi,
     dirChoisiC3,
     sortiesC5,
     portesC6,
@@ -34,6 +36,8 @@ const Rame = () => {
     debarqueGaucheC8,
     setDebarqueGauche,
   } = useContext(Contexte);
+
+  console.log(dirChoisiC3);
 
   useEffect(() => {
     if (sortiesC5 === undefined || !lignesC1) return;
@@ -70,7 +74,7 @@ const Rame = () => {
   }
 
   const nombreVoitures =
-    lignesC1.rame === "rem" ? 4 : lignesC1.sigle === "5" ? 6 : 9;
+    lignesC1.voitures === 4 ? 4 : lignesC1.sigle === "5" ? 6 : 9;
 
   const numerosVoitures = Array.from(
     { length: nombreVoitures },
@@ -107,8 +111,8 @@ const Rame = () => {
               <td key={num}>
                 {porteAvecSortie(num) && (
                   <SortieGauche
-                    icon={faArrowRightFromBracket}
-                    $senssortie={debarqueGaucheC8 ? "180deg" : "0deg"}
+                    icon={faStairs}
+                    $senssortie={debarqueGaucheC8 ? "-1" : "1"}
                   />
                 )}
                 {porteAscC7 === num && <FontAwesomeIcon icon={faElevator} />}
@@ -201,7 +205,7 @@ const Rame = () => {
       )}
       {debarqueGaucheC8 && (
         <PItalique>
-          {lignesC1.rame === "rem"
+          {lignesC1.voitures === 4
             ? "Les portes s'ouvriront sur le côté... gauche."
             : "Ouverture des portes de l'autre côté."}
         </PItalique>
@@ -209,13 +213,13 @@ const Rame = () => {
       <Liens>
         <li>
           <ExternalLink
-            href={lignesC1.rame === "rem" ? urlPageRem.url : urlPageMetro.url}
+            href={lignesC1.voitures === 4 ? urlPageRem.url : urlPageMetro.url}
           >
             <span>Fiche informative</span>
             <FontAwesomeIcon icon={faUpRightFromSquare} />
           </ExternalLink>
         </li>
-        {lignesC1.rame !== "rem" && (
+        {lignesC1.voitures !== 4 && (
           <li>
             <ExternalLink href={urlPlanQuartier.url}>
               <span>Plan du quartier</span>
@@ -224,6 +228,7 @@ const Rame = () => {
           </li>
         )}
       </Liens>
+      <button onClick={() => setDirChoisi(dirChoisiC3 === 0 ? 1 : 0)}>Inverser</button>
     </Container>
   );
 };
@@ -256,7 +261,7 @@ const Container = styled.section`
 `;
 
 const SortieGauche = styled(FontAwesomeIcon)`
-  transform: rotate(${({ $senssortie }) => $senssortie});
+  transform: scaleX(${({ $senssortie }) => $senssortie});
 `;
 
 const PictoLigne = styled(FontAwesomeIcon)`

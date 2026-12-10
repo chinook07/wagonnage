@@ -86,7 +86,7 @@ const ListeStations = () => {
             disabled={index === 0}
             onClick={() => setSorties(arret)}
           >
-            <Ruban $couleur={lignesC1.hex[0]}>
+            <Ruban $couleur={lignesC1.hex}>
               <CercleStation
                 icon={faCircle}
                 $couleur={sortiesC5 === arret && "var(--c0)"}
@@ -112,7 +112,7 @@ const ListeStations = () => {
                 />
               )}
               {installationsStations.map(({ propriete, image, alt, dossier }) =>
-                lignesC1[propriete]?.includes(arret) ? (
+                lignesC1.installations[propriete]?.includes(arret) ? (
                   <img key={propriete} alt={alt} src={imagesPicto[dossier][image]} />
                 ) : null,
               )}

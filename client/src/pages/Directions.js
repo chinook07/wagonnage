@@ -53,7 +53,7 @@ const Directions = () => {
           onClick={() => choisirLaDir(index)}
           $opaque={dirChoisiC3 === undefined || index === dirChoisiC3 ? 1 : 0.5}
         >
-          <CercleColore $couleur={lignesC1.hex[0]} icon={faCircle} />
+          <CercleColore $couleur={lignesC1.hex} icon={faCircle} />
           <TexteDir>
             <span>Direction</span>
             <span>{term}</span>

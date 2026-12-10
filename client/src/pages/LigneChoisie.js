@@ -30,7 +30,7 @@ const LigneChoisie = () => {
   return (
     <Container>
       {toutesLignes.map((ligne, index) => {
-        const estRem = ligne.rame === "rem";
+        const estRem = ligne.voitures === 4;
         return (
           <BoutonLigne
             aria-label={`Choisir la ligne ${ligne.ligne}`}
