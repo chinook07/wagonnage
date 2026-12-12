@@ -9,7 +9,7 @@ import {
   faUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import * as signaletique from "../images/indexImages";
 import pagesMetro from "../donnees/pagesMetro.json";
 import pagesRem from "../donnees/pagesRem.json";
@@ -38,9 +38,11 @@ const Rame = () => {
     setDebarqueGauche,
     escRoulantsC9,
     setEscRoulants,
+    pasDePoussetteC10,
+    setPasDePoussette,
+    cptC11,
+    setCpt,
   } = useContext(Contexte);
-
-  console.log(lignesC1);
 
   useEffect(() => {
     if (sortiesC5 === undefined || !lignesC1) return;
@@ -69,6 +71,20 @@ const Rame = () => {
           ? [donneesEscRoulants]
           : [],
     );
+    const pasDePoussetteStation =
+      lignesC1.pasDePoussette
+        ?.find((station) => Object.hasOwn(station, sortiesC5))
+        ?.[sortiesC5]?.[vraiDirection]?.flat() ?? [];
+
+    setPasDePoussette(pasDePoussetteStation);
+
+    const cptStation = lignesC1.cpt?.find((station) =>
+      Object.hasOwn(station, sortiesC5),
+    );
+    const cptStationDirection =
+      cptStation?.[sortiesC5]?.[vraiDirection]?.flat() ?? [];
+
+    setCpt(cptStationDirection);
   }, [
     sortiesC5,
     lignesC1,
@@ -77,6 +93,8 @@ const Rame = () => {
     setPorteAsc,
     setDebarqueGauche,
     setEscRoulants,
+    setPasDePoussette,
+    setCpt,
   ]);
 
   if (sortiesC5 === undefined || portesC6 === undefined) {
@@ -106,6 +124,10 @@ const Rame = () => {
     );
   };
 
+  const cptAvecVoiture = (num) => {
+    return cptC11?.some((item) => item?.voiture === num) ?? false;
+  };
+
   const urlPageMetro = pagesMetro.find(
     (station) => station.station === sortiesC5,
   );
@@ -114,8 +136,6 @@ const Rame = () => {
   );
 
   const urlPageRem = pagesRem.find((station) => station.station === sortiesC5);
-
-  console.log(escRoulantsC9);
 
   return (
     <Container>
@@ -131,6 +151,7 @@ const Rame = () => {
           <tr>
             {numerosVoitures.map((num) => (
               <td key={num}>
+                {cptAvecVoiture(num) && <FontAwesomeIcon icon={faRightLeft} />}
                 {escRoulantsC9?.some((esc) =>
                   typeof esc === "number" ? esc === num : esc.voiture === num,
                 ) && (
@@ -153,25 +174,93 @@ const Rame = () => {
         </tbody>
       </table>
       {typeof portesC6[0] === "number" && (
-        <ul>
-          <li>
-            <span>Sortie par la voiture </span>
-            {portesC6.length > 1 ? (
-              portesC6.map((porte, index) => (
-                <React.Fragment key={index}>
-                  {index > 0 && (portesC6.length === 2 ? " et " : ", ")}
-                  <span>{porte}</span>
-                </React.Fragment>
-              ))
-            ) : (
-              <span>{portesC6[0]}</span>
-            )}
-          </li>
-        </ul>
+        <>
+          <SectionEscaliers>Vers escaliers seulement</SectionEscaliers>
+          <ul>
+            <li>
+              <span>Sortie par la voiture </span>
+              {portesC6.length > 1 ? (
+                portesC6.map((porte, index) => (
+                  <React.Fragment key={index}>
+                    {index > 0 && (portesC6.length === 2 ? " et " : ", ")}
+                    <span>{porte}</span>
+                  </React.Fragment>
+                ))
+              ) : (
+                <span>{portesC6[0]}</span>
+              )}
+            </li>
+          </ul>
+        </>
+      )}
+      {cptC11?.length > 0 && (
+        <>
+          <p>Vers correspondance de même niveau</p>
+          <ul>
+            {Object.entries(
+              cptC11.reduce((groupes, cpt) => {
+                if (!cpt?.sortie) return groupes;
+
+                if (!groupes[cpt.sortie]) {
+                  groupes[cpt.sortie] = [];
+                }
+
+                groupes[cpt.sortie].push(cpt.voiture);
+                return groupes;
+              }, {}),
+            ).map(([sortie, voitures]) => {
+              const lignes = [
+                ...sortie.matchAll(
+                  /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
+                ),
+              ];
+
+              const destination = sortie
+                .replace(/ligne\s*\d+\s*–\s*\w+(?:\s*\([^)]*\))?/gi, "")
+                .replace(/,\s*/g, ", ")
+                .trim();
+
+              return (
+                <li key={sortie}>
+                  {lignes.map((ligne, index) => {
+                    const numero = ligne[1];
+                    const terminus = ligne[2];
+
+                    const bonneCouleur = couleurCercle.find(
+                      (line) => line.ligne === numero,
+                    );
+
+                    return (
+                      <React.Fragment key={`${numero}-${index}`}>
+                        {index > 0 && ", "}
+                        <span>{index === 0 ? "Ligne" : "ligne"} </span>
+                        {bonneCouleur && (
+                          <PictoLigne
+                            aria-label={numero}
+                            icon={faCircle}
+                            $couleur={bonneCouleur.couleur}
+                          />
+                        )}
+                        {terminus && <span> ({terminus})</span>}
+                      </React.Fragment>
+                    );
+                  })}
+
+                  {destination && <span> {destination}</span>}
+                  <span>
+                    {" "}
+                    : voiture{voitures.length > 1 ? "s " : " "}
+                    {voitures.join(", ")}{" "}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
       {escRoulantsC9?.length > 0 && (
         <>
-          <p>Accès par escalier roulant</p>
+          <SectionEscaliers>Vers escaliers mécaniques</SectionEscaliers>
           <ul>
             {escRoulantsC9[0]?.sortie ? (
               Object.entries(
@@ -186,6 +275,12 @@ const Rame = () => {
                   return groupes;
                 }, {}),
               ).map(([sortie, voitures]) => {
+                const sansPoussette = voitures.some((voiture) =>
+                  pasDePoussetteC10.some(
+                    (item) =>
+                      item?.sortie === sortie && item?.voiture === voiture,
+                  ),
+                );
                 const lignes = [
                   ...sortie.matchAll(
                     /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
@@ -231,9 +326,11 @@ const Rame = () => {
 
                     {destination && <span> {destination}</span>}
                     <span>
-                      {" "}: voiture
+                      {" "}
+                      : voiture
                       {voitures.length > 1 ? "s " : " "}
                       {voitures.join(", ")}
+                      {sansPoussette && "*"}
                     </span>
                   </li>
                 );
@@ -250,7 +347,7 @@ const Rame = () => {
       )}
       {portesC6[0] && portesC6[0].sortie && (
         <>
-          <p>Accès par escalier seulement</p>
+          <SectionEscaliers>Vers escaliers seulement</SectionEscaliers>
           <ul>
             {Object.entries(
               portesC6.reduce((groupes, sortie) => {
@@ -262,6 +359,13 @@ const Rame = () => {
                 return groupes;
               }, {}),
             ).map(([sortie, voitures]) => {
+              const sansPoussette = voitures.some((voiture) =>
+                pasDePoussetteC10.some(
+                  (item) =>
+                    item?.sortie === sortie && item?.voiture === voiture,
+                ),
+              );
+
               const lignes = [
                 ...sortie.matchAll(
                   /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
@@ -305,15 +409,23 @@ const Rame = () => {
                     );
                   })}
                   {destination && <span> {destination}</span>}
-                  <span> : voiture {voitures.join(", ")}</span>
+                  <span>
+                     : voiture {voitures.join(", ")}
+                    {sansPoussette && "*"}
+                  </span>
                 </li>
               );
             })}
           </ul>
         </>
       )}
+      {pasDePoussetteC10?.length > 0 && (
+        <p>* Accès non adapté aux poussettes, aux vélos et aux valises.</p>
+      )}
       {porteAscC7 !== undefined && (
-        <p>Accès vers l'ascenseur par la voiture {porteAscC7}</p>
+        <SectionEscaliers>
+          Vers l'ascenseur par la voiture {porteAscC7}
+        </SectionEscaliers>
       )}
       {debarqueGaucheC8 && (
         <PItalique>
@@ -375,6 +487,11 @@ const Container = styled.section`
   p {
     text-align: center;
   }
+`;
+
+const SectionEscaliers = styled.p`
+  font-weight: bold;
+  text-decoration: underline;
 `;
 
 const EscRoul = styled.img`
