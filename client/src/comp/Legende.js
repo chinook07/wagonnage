@@ -34,6 +34,12 @@ const Legende = () => {
     <Container aria-hidden="true">
       <LigneLegende>
         <div>
+          <img src={signaletique.minutes} />
+        </div>
+        <p>Temps de déplacement à partir de la station</p>
+      </LigneLegende>
+      <LigneLegende>
+        <div>
           <img src={signaletique.fauteuil} />
         </div>
         <p>Accessible par ascenseur</p>
@@ -50,7 +56,6 @@ const Legende = () => {
           <p>{titre}</p>
         </LigneLegende>
       ))}
-
       {installationsStations
         .filter((item) => item.dossier === "signaletique")
         .map(({ propriete, image, dossier }) => (

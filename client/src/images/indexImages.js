@@ -6,3 +6,4 @@ export { default as srb } from "./srb.png";
 export { default as stationnement } from "./stationnement.png";
 export { default as viaAmtrak } from "./viaAmtrak.png";
 export { default as escRoul } from "./escRoul.png";
+export { default as minutes } from "./minutes.png";
