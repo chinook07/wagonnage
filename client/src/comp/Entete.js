@@ -42,7 +42,7 @@ const Container = styled.header`
     button {
       background: none;
       color: var(--c2);
-      font-family: "univers", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "univers57", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       font-size: xx-large;
       font-weight: bold;
     }

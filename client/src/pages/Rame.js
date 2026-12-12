@@ -1,15 +1,16 @@
 import { Contexte } from "../Contexte";
 import { ExternalLink } from "react-external-link";
 import {
-  faArrowRightFromBracket,
   faCircle,
   faCircleArrowRight,
   faElevator,
+  faRightLeft,
   faStairs,
   faUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useContext } from "react";
+import * as signaletique from "../images/indexImages";
 import pagesMetro from "../donnees/pagesMetro.json";
 import pagesRem from "../donnees/pagesRem.json";
 import plansQuartier from "../donnees/plansQuartier.json";
@@ -35,9 +36,11 @@ const Rame = () => {
     setPorteAsc,
     debarqueGaucheC8,
     setDebarqueGauche,
+    escRoulantsC9,
+    setEscRoulants,
   } = useContext(Contexte);
 
-  console.log(dirChoisiC3);
+  console.log(lignesC1);
 
   useEffect(() => {
     if (sortiesC5 === undefined || !lignesC1) return;
@@ -55,6 +58,17 @@ const Rame = () => {
     );
     setPorteAsc(porteDelAsc?.[sortiesC5]?.[vraiDirection]);
     setDebarqueGauche(lignesC1.mauvaisSens[vraiDirection].includes(sortiesC5));
+    const escRoulants = lignesC1.escRoulants?.find((station) =>
+      Object.hasOwn(station, sortiesC5),
+    );
+    const donneesEscRoulants = escRoulants?.[sortiesC5]?.[vraiDirection];
+    setEscRoulants(
+      Array.isArray(donneesEscRoulants)
+        ? donneesEscRoulants
+        : donneesEscRoulants != null
+          ? [donneesEscRoulants]
+          : [],
+    );
   }, [
     sortiesC5,
     lignesC1,
@@ -62,6 +76,7 @@ const Rame = () => {
     setPortes,
     setPorteAsc,
     setDebarqueGauche,
+    setEscRoulants,
   ]);
 
   if (sortiesC5 === undefined || portesC6 === undefined) {
@@ -81,10 +96,15 @@ const Rame = () => {
     (_, index) => nombreVoitures - index,
   );
 
-  const porteAvecSortie = (num) =>
-    portesC6.some((porte) =>
-      typeof porte === "number" ? porte === num : porte.voiture === num,
+  const porteAvecSortie = (num) => {
+    return (
+      portesC6?.some(
+        (porte) =>
+          porte != null &&
+          (typeof porte === "number" ? porte === num : porte.voiture === num),
+      ) ?? false
     );
+  };
 
   const urlPageMetro = pagesMetro.find(
     (station) => station.station === sortiesC5,
@@ -94,6 +114,8 @@ const Rame = () => {
   );
 
   const urlPageRem = pagesRem.find((station) => station.station === sortiesC5);
+
+  console.log(escRoulantsC9);
 
   return (
     <Container>
@@ -109,6 +131,15 @@ const Rame = () => {
           <tr>
             {numerosVoitures.map((num) => (
               <td key={num}>
+                {escRoulantsC9?.some((esc) =>
+                  typeof esc === "number" ? esc === num : esc.voiture === num,
+                ) && (
+                  <EscRoul
+                    alt=""
+                    src={signaletique.escRoul}
+                    $senssortie={debarqueGaucheC8 ? "-1" : "1"}
+                  />
+                )}
                 {porteAvecSortie(num) && (
                   <SortieGauche
                     icon={faStairs}
@@ -138,67 +169,148 @@ const Rame = () => {
           </li>
         </ul>
       )}
+      {escRoulantsC9?.length > 0 && (
+        <>
+          <p>Accès par escalier roulant</p>
+          <ul>
+            {escRoulantsC9[0]?.sortie ? (
+              Object.entries(
+                escRoulantsC9.reduce((groupes, escalier) => {
+                  if (!escalier?.sortie) return groupes;
 
-      {portesC6[0] && portesC6[0].sortie && (
-        <ul>
-          {Object.entries(
-            portesC6.reduce((groupes, sortie) => {
-              if (!groupes[sortie.sortie]) {
-                groupes[sortie.sortie] = [];
-              }
+                  if (!groupes[escalier.sortie]) {
+                    groupes[escalier.sortie] = [];
+                  }
 
-              groupes[sortie.sortie].push(sortie.voiture);
-              return groupes;
-            }, {}),
-          ).map(([sortie, voitures]) => {
-            const lignes = [
-              ...sortie.matchAll(
-                /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
-              ),
-            ];
+                  groupes[escalier.sortie].push(escalier.voiture);
+                  return groupes;
+                }, {}),
+              ).map(([sortie, voitures]) => {
+                const lignes = [
+                  ...sortie.matchAll(
+                    /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
+                  ),
+                ];
 
-            const destination = sortie
-              .replace(/ligne\s*\d+\s*–\s*\w+(?:\s*\([^)]*\))?/gi, "")
-              .replace(/,\s*/g, ", ")
-              .trim();
+                const destination = sortie
+                  .replace(/ligne\s*\d+\s*–\s*\w+(?:\s*\([^)]*\))?/gi, "")
+                  .replace(/,\s*/g, ", ")
+                  .trim();
 
-            return (
-              <li key={sortie}>
-                {lignes.map((ligne, index) => {
-                  const numero = ligne[1];
-                  const terminus = ligne[2];
+                return (
+                  <li key={sortie}>
+                    {lignes.map((ligne, index) => {
+                      const numero = ligne[1];
+                      const terminus = ligne[2];
 
-                  const bonneCouleur = couleurCercle.find(
-                    (line) => line.ligne === numero,
-                  );
+                      const bonneCouleur = couleurCercle.find(
+                        (line) => line.ligne === numero,
+                      );
 
-                  return (
-                    <React.Fragment key={`${numero}-${index}`}>
-                      {index > 0 && ", "}
-                      <span>{index === 0 ? "Ligne" : "ligne"} </span>
-                      {bonneCouleur && (
-                        <PictoLigne
-                          aria-label={numero}
-                          icon={faCircle}
-                          $couleur={bonneCouleur.couleur}
-                        />
-                      )}
-                      {terminus && (
-                        <span>
-                          {terminus.startsWith("et") ? " " : " ("}
-                          {terminus}
-                          {terminus.startsWith("et") ? "" : ")"}
-                        </span>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-                {destination && <span> {destination}</span>}
-                <span> : voiture {voitures.join(", ")}</span>
+                      return (
+                        <React.Fragment key={`${numero}-${index}`}>
+                          {index > 0 && ", "}
+                          <span>{index === 0 ? "Ligne" : "ligne"} </span>
+                          {bonneCouleur && (
+                            <PictoLigne
+                              aria-label={numero}
+                              icon={faCircle}
+                              $couleur={bonneCouleur.couleur}
+                            />
+                          )}
+                          {terminus && (
+                            <span>
+                              {terminus.startsWith("et") ? " " : " ("}
+                              {terminus}
+                              {terminus.startsWith("et") ? "" : ")"}
+                            </span>
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
+
+                    {destination && <span> {destination}</span>}
+                    <span>
+                      {" "}: voiture
+                      {voitures.length > 1 ? "s " : " "}
+                      {voitures.join(", ")}
+                    </span>
+                  </li>
+                );
+              })
+            ) : (
+              <li>
+                Sortie par la voiture
+                {escRoulantsC9.length > 1 ? "s " : " "}
+                {escRoulantsC9.filter((esc) => esc !== null).join(", ")}
               </li>
-            );
-          })}
-        </ul>
+            )}
+          </ul>
+        </>
+      )}
+      {portesC6[0] && portesC6[0].sortie && (
+        <>
+          <p>Accès par escalier seulement</p>
+          <ul>
+            {Object.entries(
+              portesC6.reduce((groupes, sortie) => {
+                if (!groupes[sortie.sortie]) {
+                  groupes[sortie.sortie] = [];
+                }
+
+                groupes[sortie.sortie].push(sortie.voiture);
+                return groupes;
+              }, {}),
+            ).map(([sortie, voitures]) => {
+              const lignes = [
+                ...sortie.matchAll(
+                  /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
+                ),
+              ];
+
+              const destination = sortie
+                .replace(/ligne\s*\d+\s*–\s*\w+(?:\s*\([^)]*\))?/gi, "")
+                .replace(/,\s*/g, ", ")
+                .trim();
+
+              return (
+                <li key={sortie}>
+                  {lignes.map((ligne, index) => {
+                    const numero = ligne[1];
+                    const terminus = ligne[2];
+
+                    const bonneCouleur = couleurCercle.find(
+                      (line) => line.ligne === numero,
+                    );
+
+                    return (
+                      <React.Fragment key={`${numero}-${index}`}>
+                        {index > 0 && ", "}
+                        <span>{index === 0 ? "Ligne" : "ligne"} </span>
+                        {bonneCouleur && (
+                          <PictoLigne
+                            aria-label={numero}
+                            icon={faCircle}
+                            $couleur={bonneCouleur.couleur}
+                          />
+                        )}
+                        {terminus && (
+                          <span>
+                            {terminus.startsWith("et") ? " " : " ("}
+                            {terminus}
+                            {terminus.startsWith("et") ? "" : ")"}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                  {destination && <span> {destination}</span>}
+                  <span> : voiture {voitures.join(", ")}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
       {porteAscC7 !== undefined && (
         <p>Accès vers l'ascenseur par la voiture {porteAscC7}</p>
@@ -228,7 +340,9 @@ const Rame = () => {
           </li>
         )}
       </Liens>
-      <button onClick={() => setDirChoisi(dirChoisiC3 === 0 ? 1 : 0)}>Inverser</button>
+      <button onClick={() => setDirChoisi(dirChoisiC3 === 0 ? 1 : 0)}>
+        Inverser
+      </button>
     </Container>
   );
 };
@@ -248,6 +362,9 @@ const Container = styled.section`
     vertical-align: top;
     td {
       border: 1px solid var(--c2);
+      img {
+        width: 21px;
+      }
     }
   }
   ul {
@@ -258,6 +375,10 @@ const Container = styled.section`
   p {
     text-align: center;
   }
+`;
+
+const EscRoul = styled.img`
+  transform: scaleX(${({ $senssortie }) => $senssortie});
 `;
 
 const SortieGauche = styled(FontAwesomeIcon)`

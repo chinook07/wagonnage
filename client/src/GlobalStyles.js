@@ -7,7 +7,7 @@ export default createGlobalStyle`
     body {
         background-color: #1C092B;
         color: #fff;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-family: 'univers55', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         margin: 0;
     }
     :root {
@@ -28,13 +28,21 @@ export default createGlobalStyle`
         border: none;
         border-radius: 0;
         cursor: pointer;
+        font-family: 'univers55', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         padding: 10px;
     }
     section {
+        font-family: 'univers55', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         padding: 15px;
     }
     @font-face {
-        font-family: "univers";
+        font-family: "univers55";
+        src: url("./univers55Roman.otf") format("opentype");
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: "univers57";
         src: url("./univers57Condensed.ttf") format("truetype");
         font-weight: normal;
         font-style: normal;

@@ -4,7 +4,7 @@ import {
   faBan,
   faCircleCheck,
   faHourglassHalf,
-  faSpinner
+  faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState, useEffect, useContext } from "react";
@@ -27,10 +27,12 @@ const EtatMetro = () => {
     }, 3000);
     const timer2 = setTimeout(() => {
       setMessageAttente(2);
-      controller.abort()
+      controller.abort();
     }, 7000);
     try {
-      const response = await fetch("https://api.touristechezsoi.ca/api/metro", { signal: controller.signal });
+      const response = await fetch("https://api.touristechezsoi.ca/api/metro", {
+        signal: controller.signal,
+      });
       if (!response.ok) {
         throw new Error(`Erreur API : ${response.status}`);
       }
@@ -40,9 +42,9 @@ const EtatMetro = () => {
     } catch (error) {
       setMessageAttente(2);
       console.error("Erreur métro :", error);
-      } finally {
-        clearTimeout(timer1);
-        clearTimeout(timer2);
+    } finally {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
     }
   };
 
@@ -82,17 +84,32 @@ const EtatMetro = () => {
           switch (messageAttente) {
             case 0:
               return (
-                <p><FontAwesomeIcon icon={faSpinner} /><span> En attente du serveur...</span></p>
+                <p>
+                  <FontAwesomeIcon icon={faSpinner} />
+                  <span> En attente du serveur...</span>
+                </p>
               );
             case 1:
               return (
-                <p><FontAwesomeIcon icon={faHourglassHalf} /><span> Hmm, ça prend plus long que prévu.</span></p>
+                <p>
+                  <FontAwesomeIcon icon={faHourglassHalf} />
+                  <span> Hmm, ça prend plus long que prévu.</span>
+                </p>
               );
             case 2:
               return (
-                <p><FontAwesomeIcon icon={faBan} /><span> Désolé, le serveur ne répond pas.</span></p>
+                <p>
+                  <FontAwesomeIcon icon={faBan} />
+                  <span>
+                     Désolé, le serveur de la STM ne répond pas. Voir{" "}
+                    <ExternalLink href="https://www.stm.info/etat-du-service">
+                      l'état du service ici
+                    </ExternalLink>
+                    .
+                  </span>
+                </p>
               );
-              default:
+            default:
               return null;
           }
         })()

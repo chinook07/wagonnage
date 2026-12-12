@@ -19,6 +19,7 @@ const Directions = () => {
     setPortes,
     setPorteAsc,
     setDebarqueGauche,
+    setEscRoulants
   } = useContext(Contexte);
 
   useEffect(() => {
@@ -34,13 +35,14 @@ const Directions = () => {
     setPortes(undefined);
     setPorteAsc(undefined);
     setDebarqueGauche(false);
+    setEscRoulants(undefined);
   };
 
   if (!lignesC1 || !directionsC2?.[1]) {
     return (
       <Instructions>
         <FontAwesomeIcon icon={faCircleArrowRight} />
-        <span> Choisissez votre ligne de transport.</span>
+        <span> Vous voyagez sur quelle ligne?</span>
       </Instructions>
     );
   }
@@ -100,7 +102,7 @@ const CercleColore = styled(FontAwesomeIcon)`
 const TexteDir = styled.div`
   align-items: flex-start;
   display: flex;
-  font-family: "univers", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "univers57", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   flex-direction: column;
   text-align: left;
   span:last-child {

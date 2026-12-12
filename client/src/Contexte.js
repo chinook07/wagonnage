@@ -11,6 +11,7 @@ const ContexteProvider = ({ children }) => {
   const [portesC6, setPortes] = useState(undefined);
   const [porteAscC7, setPorteAsc] = useState(undefined);
   const [debarqueGaucheC8, setDebarqueGauche] = useState(false);
+  const [escRoulantsC9, setEscRoulants] = useState(undefined);
   const [etatDuMetro, setEtatDuMetro] = useState(undefined);
 
   return (
@@ -32,6 +33,8 @@ const ContexteProvider = ({ children }) => {
         setPorteAsc,
         debarqueGaucheC8,
         setDebarqueGauche,
+        escRoulantsC9,
+        setEscRoulants,
         etatDuMetro,
         setEtatDuMetro,
       }}

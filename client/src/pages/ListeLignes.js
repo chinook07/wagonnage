@@ -5,7 +5,7 @@ import * as pictosRem from "../images/rem/indexImages";
 import styled from "styled-components";
 import toutesLignes from "../donnees/toutesLignes";
 
-const LigneChoisie = () => {
+const ListeLignes = () => {
   const {
     setLignes,
     lignesC1,
@@ -15,6 +15,7 @@ const LigneChoisie = () => {
     setPortes,
     setPorteAsc,
     setDebarqueGauche,
+    setEscRoulants
   } = useContext(Contexte);
 
   const choisirLigne = (ligne) => {
@@ -25,6 +26,7 @@ const LigneChoisie = () => {
     setPortes(undefined);
     setPorteAsc(undefined);
     setDebarqueGauche(false);
+    setEscRoulants(undefined);
   };
 
   return (
@@ -82,4 +84,4 @@ const BoutonLigne = styled.button`
   }
 `;
 
-export default LigneChoisie;
+export default ListeLignes;

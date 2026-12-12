@@ -31,23 +31,14 @@
               "voiture": 9
             }
           ],
-          [
-            {
-              "sortie": "Wellington",
-              "voiture": 1
-            },
-            {
-              "sortie": "De l'Église",
-              "voiture": 6
-            }
-          ]
+          null
         ]
       },
       {
         "LaSalle": [6, [2, 4]]
       },
       {
-        "Charlevoix": [3, 7]
+        "Charlevoix": [3, null]
       },
       {
         "Lionel-Groulx": [
@@ -57,7 +48,7 @@
               "voiture": 1
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 2
             },
             {
@@ -65,11 +56,11 @@
               "voiture": 3
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange (Montmorency)",
               "voiture": 4
             },
             {
-              "sortie": "Ligne 2 – orange et sortie extérieure",
+              "sortie": "Ligne 2 – orange (Montmorency) et sortie extérieure",
               "voiture": 6
             },
             {
@@ -77,7 +68,7 @@
               "voiture": 7
             },
             {
-              "sortie": "Ligne 2 – orange et sortie extérieure",
+              "sortie": "Ligne 2 – orange (Montmorency) et sortie extérieure",
               "voiture": 8
             },
             {
@@ -91,11 +82,11 @@
               "voiture": 1
             },
             {
-              "sortie": "Ligne 2 – orange et sortie extérieure",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 2
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 3
             },
             {
@@ -111,11 +102,11 @@
               "voiture": 6
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 7
             },
             {
-              "sortie": "Ligne 2 – orange",
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
               "voiture": 8
             },
             {
@@ -158,12 +149,12 @@
       {
         "Peel": [
           [
-            { "sortie": "Peel et Stanley", "voiture": 4 },
-            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 7 }
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 5 },
+            { "sortie": "Peel et Stanley", "voiture": 6 }
           ],
           [
-            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 3 },
-            { "sortie": "Peel et Stanley", "voiture": 6 }
+            { "sortie": "Peel et Stanley", "voiture": 4 },
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 5 }
           ]
         ]
       },
@@ -177,9 +168,25 @@
             {
               "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
               "voiture": 6
+            },
+            {
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
+              "voiture": 8
+            },
+            {
+              "sortie": "Centre Eaton",
+              "voiture": 9
             }
           ],
           [
+            {
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
+              "voiture": 1
+            },
+            {
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
+              "voiture": 2
+            },
             {
               "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
               "voiture": 4
@@ -196,10 +203,6 @@
           [
             {
               "sortie": "Jeanne-Mance et Président-Kennedy",
-              "voiture": 3
-            },
-            {
-              "sortie": "Jeanne-Mance et Président-Kennedy",
               "voiture": 4
             },
             {
@@ -223,10 +226,6 @@
             {
               "sortie": "Jeanne-Mance et Président-Kennedy",
               "voiture": 6
-            },
-            {
-              "sortie": "Jeanne-Mance et Président-Kennedy",
-              "voiture": 7
             }
           ]
         ]
@@ -239,44 +238,8 @@
       },
       {
         "Berri-UQAM": [
-          [
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
-              "voiture": 1
-            },
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
-              "voiture": 2
-            },
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
-              "voiture": 4
-            },
-            {
-              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
-              "voiture": 5
-            },
-            {
-              "sortie": "Ligne 2 – orange (Côte-Vertu), Ligne 4 – jaune et sorties extérieures",
-              "voiture": 8
-            }
-          ],
-          [
-            { "sortie": "Ligne 4 – jaune", "voiture": 1 },
-            {
-              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
-              "voiture": 3
-            },
-            { "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 5 },
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
-              "voiture": 8
-            },
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
-              "voiture": 9
-            }
-          ]
+          [null],
+          [{ "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 5 }]
         ]
       },
       {
@@ -360,7 +323,7 @@
         "McGill": [9, 1]
       },
       {
-        "Place-des-Arts": [3, 7]
+        "Place-des-Arts": [8, 2]
       },
       {
         "Berri-UQAM": [8, 6]
@@ -378,24 +341,157 @@
         "Honoré-Beaugrand": [3, null]
       }
     ],
-    "pasDePoussette": [{ "Place-des-Arts": [3, 7] }],
+    "pasDePoussette": [{ "McGill": [9, null] }, { "Place-des-Arts": [3, 7] }],
     "escRoulants": [
       {
+        "De l'Église": [
+          null,
+          [
+            {
+              "sortie": "Wellington",
+              "voiture": 1
+            },
+            {
+              "sortie": "De l'Église",
+              "voiture": 6
+            }
+          ]
+        ]
+      },
+      {
+        "Charlevoix": [null, 7]
+      },
+      {
+        "Lionel-Groulx": [
+          [
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
+              "voiture": 2
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
+              "voiture": 4
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
+              "voiture": 6
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu)",
+              "voiture": 8
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sortie extérieure",
+              "voiture": 2
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency)",
+              "voiture": 3
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency)",
+              "voiture": 7
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency)",
+              "voiture": 8
+            }
+          ]
+        ]
+      },
+      {
         "Peel": [
-          [4, 7],
-          [3, 6]
+          [
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 4 },
+            { "sortie": "Peel et Stanley", "voiture": 7 }
+          ],
+          [
+            { "sortie": "Peel et Stanley", "voiture": 3 },
+            { "sortie": "Metcalfe et Cours Mont-Royal", "voiture": 6 }
+          ]
         ]
       },
       {
         "McGill": [
-          [2, 6],
-          [4, 8]
+          [
+            {
+              "sortie": "Union, Ste-Catherine et de Maisonneuve",
+              "voiture": 3
+            },
+            {
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
+              "voiture": 6
+            }
+          ],
+          [
+            {
+              "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
+              "voiture": 4
+            },
+            {
+              "sortie": "Union, Ste-Catherine et de Maisonneuve",
+              "voiture": 7
+            }
+          ]
+        ]
+      },
+      {
+        "Place-des-Arts": [
+          [
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 3
+            }
+          ],
+          [
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 7
+            }
+          ]
         ]
       },
       {
         "Berri-UQAM": [
-          [1, 2, 3, 4, 5, 8],
-          [1, 3, 5, 8]
+          [
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 1
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 2
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 4
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
+              "voiture": 5
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu), Ligne 4 – jaune et sorties extérieures",
+              "voiture": 8
+            }
+          ],
+          [
+            { "sortie": "Ligne 4 – jaune", "voiture": 1 },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et sorties extérieures",
+              "voiture": 3
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 8
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sorties extérieures",
+              "voiture": 9
+            }
+          ]
         ]
       }
     ],
@@ -483,10 +579,6 @@
         "Snowdon": [
           [
             {
-              "sortie": "Ligne 5 – bleue et sortie extérieure",
-              "voiture": 2
-            },
-            {
               "sortie": "Ligne 5 – bleue",
               "voiture": 4
             },
@@ -513,7 +605,7 @@
               "voiture": 6
             },
             {
-              "sortie": "Ligne 5 – bleue et sortie extérieure",
+              "sortie": "Ligne 5 – bleue",
               "voiture": 8
             }
           ]
@@ -529,7 +621,7 @@
         ]
       },
       {
-        "Place-Saint-Henri": [6, 4]
+        "Place-Saint-Henri": [null, null]
       },
       {
         "Lionel-Groulx": [
@@ -547,11 +639,11 @@
               "voiture": 3
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 4
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 6
             },
             {
@@ -559,7 +651,7 @@
               "voiture": 7
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
               "voiture": 8
             },
             {
@@ -573,11 +665,11 @@
               "voiture": 1
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 2
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 3
             },
             {
@@ -593,11 +685,11 @@
               "voiture": 6
             },
             {
-              "sortie": "Ligne 1 – verte",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 7
             },
             {
-              "sortie": "Ligne 1 – verte et sortie extérieure",
+              "sortie": "Ligne 1 – verte (Angrignon)",
               "voiture": 8
             },
             {
@@ -617,10 +709,7 @@
         "Lucien-L'Allier": [1, 9]
       },
       {
-        "Bonaventure": [
-          [3, 7],
-          [3, 7]
-        ]
+        "Bonaventure": [[null], [null]]
       },
       {
         "Square-Victoria–OACI": [
@@ -641,38 +730,18 @@
         "Berri-UQAM": [
           [
             {
-              "sortie": "Ligne 1 – verte (Angrignon)",
-              "voiture": 5
-            },
-            {
-              "sortie": "Ligne 1 – verte (Angrignon) et sorties extérieures",
+              "sortie": "Sorties extérieures",
               "voiture": 6
             },
             {
-              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
-              "voiture": 7
-            },
-            {
-              "sortie": "Ligne 1 – verte (Honoré-Beaugrand), ligne 4 – jaune et sorties extérieures",
+              "sortie": "Sorties extérieures",
               "voiture": 8
-            },
-            {
-              "sortie": "Ligne 4 – jaune",
-              "voiture": 9
             }
           ],
           [
             {
-              "sortie": "Ligne 4 – jaune",
-              "voiture": 2
-            },
-            {
-              "sortie": "Ligne 1 – verte, ligne 4 – jaune et sorties extérieures",
+              "sortie": "Sorties extérieures",
               "voiture": 3
-            },
-            {
-              "sortie": "Ligne 1 – verte (Angrignon)",
-              "voiture": 5
             }
           ]
         ]
@@ -690,10 +759,6 @@
         "Laurier": [
           [
             {
-              "sortie": "Laurier",
-              "voiture": 1
-            },
-            {
               "sortie": "St-Joseph",
               "voiture": 9
             }
@@ -702,10 +767,6 @@
             {
               "sortie": "St-Joseph",
               "voiture": 1
-            },
-            {
-              "sortie": "Laurier",
-              "voiture": 9
             }
           ]
         ]
@@ -726,10 +787,6 @@
         "Jean-Talon": [
           [
             {
-              "sortie": "Ligne 5 – bleue et Saint-Hubert",
-              "voiture": 4
-            },
-            {
               "sortie": "Jean-Talon",
               "voiture": 7
             }
@@ -738,10 +795,6 @@
             {
               "sortie": "Jean-Talon",
               "voiture": 3
-            },
-            {
-              "sortie": "Ligne 5 – bleue et Saint-Hubert",
-              "voiture": 6
             }
           ]
         ]
@@ -833,6 +886,180 @@
         "Montmorency": [6, null]
       }
     ],
+    "pasDePoussette": [
+      {
+        "Laurier": [
+          [
+            {
+              "sortie": "Laurier",
+              "voiture": 1
+            }
+          ],
+          [
+            {
+              "sortie": "Laurier",
+              "voiture": 9
+            }
+          ]
+        ]
+      },
+      {
+        "Jean-Talon": [
+          [
+            {
+              "sortie": "Saint-Hubert",
+              "voiture": 4
+            }
+          ],
+          [
+            {
+              "sortie": "Saint-Hubert",
+              "voiture": 6
+            }
+          ]
+        ]
+      }
+    ],
+    "rampe": [{ "Plamondon": [null, null] }],
+    "escRoulants": [
+      {
+        "Snowdon": [
+          [
+            {
+              "sortie": "Sortie extérieure",
+              "voiture": 2
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 5 – bleue",
+              "voiture": 6
+            },
+            {
+              "sortie": "Ligne 5 – bleue et sortie extérieure",
+              "voiture": 8
+            }
+          ]
+        ]
+      },
+      {
+        "Place-Saint-Henri": [6, 4]
+      },
+      {
+        "Lionel-Groulx": [
+          [
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 4
+            },
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 6
+            },
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 8
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 1 – verte",
+              "voiture": 2
+            },
+            {
+              "sortie": "Ligne 1 – verte",
+              "voiture": 3
+            },
+            {
+              "sortie": "Ligne 1 – verte",
+              "voiture": 7
+            },
+            {
+              "sortie": "Ligne 1 – verte et sortie extérieure",
+              "voiture": 8
+            }
+          ]
+        ]
+      },
+      {
+        "Bonaventure": [
+          [3, 7],
+          [3, 7]
+        ]
+      },
+      {
+        "Berri-UQAM": [
+          [
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 5
+            },
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 6
+            },
+            {
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand)",
+              "voiture": 7
+            },
+            {
+              "sortie": "Ligne 1 – verte (Honoré-Beaugrand) et ligne 4 – jaune",
+              "voiture": 8
+            },
+            {
+              "sortie": "Ligne 4 – jaune",
+              "voiture": 9
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 4 – jaune",
+              "voiture": 2
+            },
+            {
+              "sortie": "Ligne 1 – verte et ligne 4 – jaune",
+              "voiture": 3
+            },
+            {
+              "sortie": "Ligne 1 – verte (Angrignon)",
+              "voiture": 5
+            }
+          ]
+        ]
+      },
+      {
+        "Laurier": [
+          [
+            {
+              "sortie": "Laurier",
+              "voiture": 1
+            }
+          ],
+          [
+            {
+              "sortie": "Laurier",
+              "voiture": 9
+            }
+          ]
+        ]
+      },
+      {
+        "Jean-Talon": [
+          [
+            {
+              "sortie": "Ligne 5 – bleue et Saint-Hubert",
+              "voiture": 4
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 5 – bleue et Saint-Hubert",
+              "voiture": 6
+            }
+          ]
+        ]
+      }
+    ],
     "installations": {
       "metro1": ["Lionel-Groulx", "Berri-UQAM"],
       "metro4": ["Berri-UQAM"],
@@ -914,8 +1141,8 @@
         "Snowdon": [
           null,
           [
-            { "sortie": "Ligne 2 – orange et sortie extérieure", "voiture": 1 },
-            { "sortie": "Ligne 2 – orange", "voiture": 3 },
+            { "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 1 },
+            { "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 3 },
             { "sortie": "Ligne 2 – orange", "voiture": 5 }
           ]
         ]
@@ -942,31 +1169,10 @@
         "Parc": [3, 4]
       },
       {
-        "De Castelnau": [2, 2]
+        "De Castelnau": [null, null]
       },
       {
-        "Jean-Talon": [
-          [
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
-              "voiture": 1
-            },
-            {
-              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
-              "voiture": 6
-            }
-          ],
-          [
-            {
-              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
-              "voiture": 1
-            },
-            {
-              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
-              "voiture": 4
-            }
-          ]
-        ]
+        "Jean-Talon": [[null, null]]
       },
       {
         "Fabre": [
@@ -1038,6 +1244,97 @@
       },
       {
         "D'Iberville": [1, 6]
+      }
+    ],
+    "pasDePoussette": [
+      {
+        "Jean-Talon": [
+          [
+            {
+              "sortie": "St-Hubert",
+              "voiture": 1
+            }
+          ],
+          [
+            {
+              "sortie": "St-Hubert",
+              "voiture": 4
+            }
+          ]
+        ]
+      },
+      {
+        "Fabre": [
+          [
+            {
+              "sortie": "Fabre",
+              "voiture": 6
+            }
+          ],
+          [
+            {
+              "sortie": "Fabre",
+              "voiture": 1
+            }
+          ]
+        ]
+      },
+      {
+        "D'Iberville": [
+          [
+            {
+              "sortie": "Louis-Hébert",
+              "voiture": 6
+            }
+          ],
+          [
+            {
+              "sortie": "Louis-Hébert",
+              "voiture": 1
+            }
+          ]
+        ]
+      }
+    ],
+    "escRoulants": [
+      {
+        "Snowdon": [
+          null,
+          [
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et sortie extérieure",
+              "voiture": 1
+            },
+            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 3 }
+          ]
+        ]
+      },
+      {
+        "De Castelnau": [2, 2]
+      },
+      {
+        "Jean-Talon": [
+          [
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
+              "voiture": 1
+            },
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
+              "voiture": 6
+            }
+          ],
+          [
+            {
+              "sortie": "Ligne 2 – orange (Côte-Vertu) et Jean-Talon",
+              "voiture": 1
+            },
+            {
+              "sortie": "Ligne 2 – orange (Montmorency) et St-Hubert",
+              "voiture": 4
+            }
+          ]
+        ]
       }
     ],
     "installations": {

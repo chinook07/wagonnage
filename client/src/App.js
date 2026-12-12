@@ -4,10 +4,9 @@ import Directions from "./pages/Directions";
 import Entete from "./comp/Entete";
 import EtatMetro from "./comp/EtatMetro";
 import Liens from "./comp/Liens";
-import LigneChoisie from "./pages/LigneChoisie";
+import ListeLignes from "./pages/ListeLignes";
 import ListeStations from "./pages/ListeStations";
 import Pied from "./comp/Pied";
-import Rame from "./pages/Rame";
 import styled from "styled-components";
 
 const App = () => {
@@ -16,7 +15,7 @@ const App = () => {
       <Entete />
       <GrosContenant>
         <EtatMetro />
-        <LigneChoisie />
+        <ListeLignes />
         <Directions />
         <ListeStations />
         <APropos />
