@@ -195,7 +195,7 @@ const Rame = () => {
       )}
       {cptC11?.length > 0 && (
         <>
-          <p>Vers correspondance de même niveau</p>
+          <SectionEscaliers>Sur le même niveau</SectionEscaliers>
           <ul>
             {Object.entries(
               cptC11.reduce((groupes, cpt) => {
@@ -209,6 +209,13 @@ const Rame = () => {
                 return groupes;
               }, {}),
             ).map(([sortie, voitures]) => {
+              const sansPoussette = voitures.some((voiture) =>
+                pasDePoussetteC10.some(
+                  (item) =>
+                    item?.sortie === sortie && item?.voiture === voiture,
+                ),
+              );
+
               const lignes = [
                 ...sortie.matchAll(
                   /ligne\s*(\d+)\s*–\s*\w+(?:\s*\(([^)]*)\))?/gi,
@@ -242,6 +249,7 @@ const Rame = () => {
                           />
                         )}
                         {terminus && <span> ({terminus})</span>}
+                        
                       </React.Fragment>
                     );
                   })}
@@ -251,6 +259,7 @@ const Rame = () => {
                     {" "}
                     : voiture{voitures.length > 1 ? "s " : " "}
                     {voitures.join(", ")}{" "}
+                    {sansPoussette && "*"}
                   </span>
                 </li>
               );

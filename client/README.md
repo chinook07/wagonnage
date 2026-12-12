@@ -18,7 +18,7 @@ Oui. D'abord, tu choisis parmi les 4 lignes de métro ou les 2 lignes, pardon, b
 
 Si tu débarques à Papineau, peu importe la direction, tu auras des escaliers vis-à-vis les voitures 4 et 6. Dans ce cas, l'appli te dira tout simplement de choisir la 4e ou la 6e voiture, puisque les deux options te mènent en haut à la même place.
 
-Pour la station Peel, j'y travaille encore. Il y a des escaliers et des escaliers roulants sur le quai, donc c'est plus compliqué. Puis il y a les quais munis d'escaliers, d'escaliers roulants et d'ascenseurs, tel que Place-des-Arts et McGill. Là, je n'ai pas encore décidé quoi faire.
+Pour la station Peel, il y a des escaliers et des escaliers roulants sur le quai, donc c'est plus compliqué. Puis il y a les quais munis d'escaliers, d'escaliers roulants et d'ascenseurs, tel que Place-des-Arts et McGill. Dans tous ces cas, toutes les options sont listées.
 
 ## Et dans le cas où il y a plusieurs édicules?
 

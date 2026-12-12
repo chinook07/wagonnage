@@ -111,10 +111,6 @@
             {
               "sortie": "REM, Robert-Bourassa, McGill College, Ste-Catherine et de Maisonneuve",
               "voiture": 8
-            },
-            {
-              "sortie": "Centre Eaton",
-              "voiture": 9
             }
           ],
           [
@@ -245,7 +241,8 @@
       ["De l'Église", "Charlevoix", "Lionel-Groulx"],
       ["De l'Église"]
     ],
-    "cpt": [{
+    "cpt": [
+      {
         "Lionel-Groulx": [
           [
             {
@@ -320,7 +317,19 @@
             }
           ]
         ]
-      }],
+      },
+      {
+        "McGill": [
+          [
+            {
+              "sortie": "Centre Eaton",
+              "voiture": 9
+            }
+          ],
+          null
+        ]
+      }
+    ],
     "ascenseur": [
       {
         "Angrignon": [null, 6]
@@ -359,23 +368,29 @@
     "pasDePoussette": [
       {
         "McGill": [
-          {
-            "sortie": "Centre Eaton",
-            "voiture": 9
-          },
+          [
+            {
+              "sortie": "Centre Eaton",
+              "voiture": 9
+            }
+          ],
           null
         ]
       },
       {
         "Place-des-Arts": [
-          {
-            "sortie": "Jeanne-Mance et Président-Kennedy",
-            "voiture": 3
-          },
-          {
-            "sortie": "Jeanne-Mance et Président-Kennedy",
-            "voiture": 7
-          }
+          [
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 3
+            }
+          ],
+          [
+            {
+              "sortie": "Jeanne-Mance et Président-Kennedy",
+              "voiture": 7
+            }
+          ]
         ]
       }
     ],
@@ -615,14 +630,6 @@
             {
               "sortie": "Ligne 5 – bleue",
               "voiture": 4
-            },
-            {
-              "sortie": "Ligne 5 – bleue",
-              "voiture": 6
-            },
-            {
-              "sortie": "Ligne 5 – bleue",
-              "voiture": 8
             }
           ]
         ]
@@ -1211,9 +1218,7 @@
       {
         "Snowdon": [
           null,
-          [
-            { "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 5 }
-          ]
+          [{ "sortie": "Ligne 2 – orange (Montmorency)", "voiture": 5 }]
         ]
       },
       {
@@ -1298,7 +1303,8 @@
     "hex": "#0083C9",
     "voitures": 6,
     "mauvaisSens": [[], ["Jean-Talon"]],
-    "cpt": [{
+    "cpt": [
+      {
         "Snowdon": [
           null,
           [
@@ -1307,7 +1313,8 @@
             { "sortie": "Ligne 2 – orange (Côte-Vertu)", "voiture": 5 }
           ]
         ]
-      }],
+      }
+    ],
     "ascenseur": [
       {
         "Snowdon": [null, 1]
